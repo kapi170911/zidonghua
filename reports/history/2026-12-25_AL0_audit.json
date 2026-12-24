@@ -1,0 +1,278 @@
+{
+  "generated_at": "2026-12-24T16:03:46",
+  "data_source": "data/AL0.csv",
+  "total_bars": 5346,
+  "in_sample_period": "2005-01-04 -> 2018-03-02",
+  "out_of_sample_period": "2018-03-05 -> 2026-12-24",
+  "initial_capital": 100000.0,
+  "max_drawdown_limit": 0.2,
+  "kill_switch_loss_amount": 20000.0,
+  "selected_strategy": null,
+  "overall_status": "NO_STRATEGY_PASSED_GATE",
+  "candidates": [
+    {
+      "strategy": "VolTarget_Trend_10_30",
+      "params": {
+        "name": "VolTarget_Trend_10_30",
+        "fast_window": 10,
+        "slow_window": 30,
+        "vol_window": 20,
+        "target_vol_annual": 0.22,
+        "commission_rate": 0.0004,
+        "slippage_rate": 0.0005
+      },
+      "in_sample": {
+        "total_return": 0.317,
+        "annualized_return": 0.0221,
+        "sharpe": 0.283,
+        "sortino": 0.211,
+        "max_drawdown": 0.2034,
+        "num_trades": 188,
+        "win_rate": 0.4984,
+        "profit_factor": 1.086,
+        "killed_by_risk": true
+      },
+      "out_of_sample": {
+        "total_return": 0.3812,
+        "annualized_return": 0.0388,
+        "sharpe": 0.392,
+        "sortino": 0.286,
+        "max_drawdown": 0.2072,
+        "num_trades": 132,
+        "win_rate": 0.5062,
+        "profit_factor": 1.104,
+        "killed_by_risk": true
+      },
+      "verdict": "REJECTED",
+      "oos_final_equity": 138123.68,
+      "recent_orders": [
+        {
+          "date": "2022-09-19",
+          "side": "BUY",
+          "units": 7.6062,
+          "exec_price": 18799.395,
+          "fee": 57.1966,
+          "target_weight": 0.5,
+          "equity_after": 150024.84,
+          "risk_note": "RISK_REDUCED_50PCT"
+        },
+        {
+          "date": "2022-09-29",
+          "side": "SELL",
+          "units": -7.9947,
+          "exec_price": 17896.0475,
+          "fee": 57.2291,
+          "target_weight": -0.4888,
+          "equity_after": 146359.96,
+          "risk_note": "RISK_REDUCED_50PCT"
+        },
+        {
+          "date": "2022-10-28",
+          "side": "BUY",
+          "units": 7.8698,
+          "exec_price": 18574.2825,
+          "fee": 58.4705,
+          "target_weight": 0.5,
+          "equity_after": 143589.05,
+          "risk_note": "RISK_REDUCED_50PCT"
+        },
+        {
+          "date": "2022-10-31",
+          "side": "SELL",
+          "units": -7.5612,
+          "exec_price": 18030.98,
+          "fee": 54.5346,
+          "target_weight": -0.4703,
+          "equity_after": 141434.17,
+          "risk_note": "RISK_REDUCED_50PCT"
+        },
+        {
+          "date": "2022-11-14",
+          "side": "BUY",
+          "units": 3.6905,
+          "exec_price": 18929.46,
+          "fee": 27.9436,
+          "target_weight": 0.0,
+          "equity_after": 138123.68,
+          "risk_note": "KILL_SWITCH_TRIGGERED (dd=20.65% >= 20.00%)"
+        }
+      ]
+    },
+    {
+      "strategy": "VolTarget_Trend_15_45",
+      "params": {
+        "name": "VolTarget_Trend_15_45",
+        "fast_window": 15,
+        "slow_window": 45,
+        "vol_window": 20,
+        "target_vol_annual": 0.22,
+        "commission_rate": 0.0004,
+        "slippage_rate": 0.0005
+      },
+      "in_sample": {
+        "total_return": -0.0891,
+        "annualized_return": -0.0074,
+        "sharpe": -0.137,
+        "sortino": -0.045,
+        "max_drawdown": 0.2088,
+        "num_trades": 45,
+        "win_rate": 0.4914,
+        "profit_factor": 0.924,
+        "killed_by_risk": true
+      },
+      "out_of_sample": {
+        "total_return": 0.165,
+        "annualized_return": 0.0182,
+        "sharpe": 0.212,
+        "sortino": 0.208,
+        "max_drawdown": 0.1897,
+        "num_trades": 166,
+        "win_rate": 0.5002,
+        "profit_factor": 1.044,
+        "killed_by_risk": false
+      },
+      "verdict": "REJECTED",
+      "oos_final_equity": 116500.61,
+      "recent_orders": [
+        {
+          "date": "2026-12-07",
+          "side": "BUY",
+          "units": 0.2926,
+          "exec_price": 20670.33,
+          "fee": 2.4193,
+          "target_weight": -0.8239,
+          "equity_after": 106850.25,
+          "risk_note": "APPROVED"
+        },
+        {
+          "date": "2026-12-09",
+          "side": "SELL",
+          "units": -0.47,
+          "exec_price": 20119.935,
+          "fee": 3.7826,
+          "target_weight": -0.8729,
+          "equity_after": 109100.3,
+          "risk_note": "APPROVED"
+        },
+        {
+          "date": "2026-12-15",
+          "side": "SELL",
+          "units": -0.3479,
+          "exec_price": 18730.63,
+          "fee": 2.6068,
+          "target_weight": -0.8229,
+          "equity_after": 115671.14,
+          "risk_note": "APPROVED"
+        },
+        {
+          "date": "2026-12-18",
+          "side": "BUY",
+          "units": 0.4258,
+          "exec_price": 19279.635,
+          "fee": 3.2834,
+          "target_weight": -0.7937,
+          "equity_after": 112971.68,
+          "risk_note": "APPROVED"
+        },
+        {
+          "date": "2026-12-24",
+          "side": "SELL",
+          "units": -0.5383,
+          "exec_price": 18840.575,
+          "fee": 4.0567,
+          "target_weight": -0.8516,
+          "equity_after": 114917.07,
+          "risk_note": "APPROVED"
+        }
+      ]
+    },
+    {
+      "strategy": "VolTarget_Trend_20_60",
+      "params": {
+        "name": "VolTarget_Trend_20_60",
+        "fast_window": 20,
+        "slow_window": 60,
+        "vol_window": 20,
+        "target_vol_annual": 0.22,
+        "commission_rate": 0.0004,
+        "slippage_rate": 0.0005
+      },
+      "in_sample": {
+        "total_return": 0.7741,
+        "annualized_return": 0.047,
+        "sharpe": 0.469,
+        "sortino": 0.469,
+        "max_drawdown": 0.2071,
+        "num_trades": 251,
+        "win_rate": 0.5107,
+        "profit_factor": 1.106,
+        "killed_by_risk": true
+      },
+      "out_of_sample": {
+        "total_return": -0.1648,
+        "annualized_return": -0.021,
+        "sharpe": -0.327,
+        "sortino": -0.19,
+        "max_drawdown": 0.2052,
+        "num_trades": 68,
+        "win_rate": 0.4801,
+        "profit_factor": 0.893,
+        "killed_by_risk": true
+      },
+      "verdict": "REJECTED",
+      "oos_final_equity": 83524.08,
+      "recent_orders": [
+        {
+          "date": "2020-12-22",
+          "side": "SELL",
+          "units": -2.878,
+          "exec_price": 16221.885,
+          "fee": 18.6749,
+          "target_weight": 0.4176,
+          "equity_after": 92634.5,
+          "risk_note": "RISK_REDUCED_50PCT"
+        },
+        {
+          "date": "2021-01-04",
+          "side": "BUY",
+          "units": 0.4075,
+          "exec_price": 15437.715,
+          "fee": 2.5161,
+          "target_weight": 0.4748,
+          "equity_after": 90721.23,
+          "risk_note": "RISK_REDUCED_50PCT"
+        },
+        {
+          "date": "2021-01-18",
+          "side": "SELL",
+          "units": -5.7975,
+          "exec_price": 14792.6,
+          "fee": 34.3038,
+          "target_weight": -0.5,
+          "equity_after": 88885.08,
+          "risk_note": "RISK_REDUCED_50PCT"
+        },
+        {
+          "date": "2021-02-09",
+          "side": "BUY",
+          "units": 0.2904,
+          "exec_price": 15817.905,
+          "fee": 1.8377,
+          "target_weight": -0.5,
+          "equity_after": 85845.41,
+          "risk_note": "RISK_REDUCED_50PCT"
+        },
+        {
+          "date": "2021-02-19",
+          "side": "BUY",
+          "units": 2.715,
+          "exec_price": 16658.325,
+          "fee": 18.0912,
+          "target_weight": 0.0,
+          "equity_after": 83524.08,
+          "risk_note": "KILL_SWITCH_TRIGGERED (dd=20.46% >= 20.00%)"
+        }
+      ]
+    }
+  ]
+}
