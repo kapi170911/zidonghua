@@ -1,0 +1,137 @@
+{
+  "updated_at": "2026-12-29",
+  "active": {
+    "SC0": {
+      "strategy": "VolTarget_Trend_15_45",
+      "tier": "TIER_A_FULL",
+      "allocation_ratio": 1.0,
+      "score": 0.3914,
+      "deployed_at": "2026-12-29"
+    },
+    "AU0": {
+      "strategy": "VolTarget_Trend_20_60",
+      "tier": "TIER_A_FULL",
+      "allocation_ratio": 1.0,
+      "score": 0.7854,
+      "deployed_at": "2026-12-29"
+    },
+    "CU0": {
+      "strategy": "Efficiency_DualMom_20_60",
+      "tier": "TIER_B_HALF",
+      "allocation_ratio": 0.5,
+      "score": 0.1724,
+      "deployed_at": "2026-12-29"
+    },
+    "V0": {
+      "strategy": "VolTarget_Trend_10_30",
+      "tier": "TIER_B_HALF",
+      "allocation_ratio": 0.5,
+      "score": 0.2675,
+      "deployed_at": "2026-12-29"
+    },
+    "P0": {
+      "strategy": "Donchian_Breakout_20_10",
+      "tier": "TIER_B_HALF",
+      "allocation_ratio": 0.5,
+      "score": 0.1754,
+      "deployed_at": "2026-12-29"
+    },
+    "SPY": {
+      "strategy": "VolTarget_Trend_10_30",
+      "tier": "TIER_A_FULL",
+      "allocation_ratio": 1.0,
+      "score": 0.5485,
+      "deployed_at": "2026-12-29"
+    },
+    "QQQ": {
+      "strategy": "VolTarget_Trend_10_30",
+      "tier": "TIER_B_HALF",
+      "allocation_ratio": 0.5,
+      "score": 0.1121,
+      "deployed_at": "2026-12-29"
+    },
+    "NVDA": {
+      "strategy": "Efficiency_DualMom_20_60",
+      "tier": "TIER_A_FULL",
+      "allocation_ratio": 1.0,
+      "score": 0.6333,
+      "deployed_at": "2026-12-29"
+    },
+    "GC=F": {
+      "strategy": "VolTarget_Trend_20_60",
+      "tier": "TIER_A_FULL",
+      "allocation_ratio": 1.0,
+      "score": 1.5094,
+      "deployed_at": "2026-12-29"
+    },
+    "CL=F": {
+      "strategy": "VolTarget_Trend_15_45",
+      "tier": "TIER_A_FULL",
+      "allocation_ratio": 1.0,
+      "score": 1.4779,
+      "deployed_at": "2026-12-29"
+    }
+  },
+  "changelog": [
+    {
+      "date": "2026-12-29",
+      "symbol": "SC0",
+      "action": "AUTO_DEPLOYED",
+      "note": "首次达标，自动上线 VolTarget_Trend_15_45（TIER_A_FULL，仓位系数 100%）"
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "AU0",
+      "action": "AUTO_DEPLOYED",
+      "note": "首次达标，自动上线 VolTarget_Trend_20_60（TIER_A_FULL，仓位系数 100%）"
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "CU0",
+      "action": "AUTO_DEPLOYED",
+      "note": "首次达标，自动上线 Efficiency_DualMom_20_60（TIER_B_HALF，仓位系数 50%）"
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "V0",
+      "action": "AUTO_DEPLOYED",
+      "note": "首次达标，自动上线 VolTarget_Trend_10_30（TIER_B_HALF，仓位系数 50%）"
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "P0",
+      "action": "AUTO_DEPLOYED",
+      "note": "首次达标，自动上线 Donchian_Breakout_20_10（TIER_B_HALF，仓位系数 50%）"
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "SPY",
+      "action": "AUTO_DEPLOYED",
+      "note": "首次达标，自动上线 VolTarget_Trend_10_30（TIER_A_FULL，仓位系数 100%）"
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "QQQ",
+      "action": "AUTO_DEPLOYED",
+      "note": "首次达标，自动上线 VolTarget_Trend_10_30（TIER_B_HALF，仓位系数 50%）"
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "NVDA",
+      "action": "AUTO_DEPLOYED",
+      "note": "首次达标，自动上线 Efficiency_DualMom_20_60（TIER_A_FULL，仓位系数 100%）"
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "GC=F",
+      "action": "AUTO_DEPLOYED",
+      "note": "首次达标，自动上线 VolTarget_Trend_20_60（TIER_A_FULL，仓位系数 100%）"
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "CL=F",
+      "action": "AUTO_DEPLOYED",
+      "note": "首次达标，自动上线 VolTarget_Trend_15_45（TIER_A_FULL，仓位系数 100%）"
+    }
+  ]
+}
