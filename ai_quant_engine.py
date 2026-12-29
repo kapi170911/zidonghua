@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-全自动 AI 量化交易工作组（v5 顶级多资产宏观组合引擎）
+全自动 AI 量化交易工作组（v6 目标波动率增强与夏普倾斜引擎）
 -----------------------------------------------------
 v5 核心升级（冲刺全球前列第三阶段 — 跨时区去重 + 真实 VRP 对冲缓冲 + 五大策略族）：
   1. 5 大低自由度机构策略族（10 个候选策略）：
@@ -156,7 +156,10 @@ class ResearchAgent:
             StrategyConfig(name="MeanRev_ZScore_20", family="mean_reversion", fast_window=20, slow_window=60, vol_window=20, target_vol_annual=0.16, z_entry=1.5, z_exit=0.25, z_stop=3.2),
             # 族 5（v5 新增）：经典机构长周期时间序列动量（TSMOM，专攻宏观债/汇/大宗/另类资产趋势）
             StrategyConfig(name="TSMOM_Macro_60", family="tsmom", fast_window=20, slow_window=60, vol_window=30, target_vol_annual=0.18),
+            StrategyConfig(name="TSMOM_Macro_90", family="tsmom", fast_window=20, slow_window=90, vol_window=30, target_vol_annual=0.22),
             StrategyConfig(name="TSMOM_Macro_120", family="tsmom", fast_window=30, slow_window=120, vol_window=40, target_vol_annual=0.18),
+            # v6 新增：长趋势过滤突破（专攻高波动趋势资产如 BTC-USD / NVDA / 有色金属）
+            StrategyConfig(name="Trend_Breakout_30_15", family="trend_breakout", fast_window=15, slow_window=30, vol_window=20, target_vol_annual=0.22),
         ]
 
     @staticmethod
@@ -251,6 +254,24 @@ class ResearchAgent:
             elif ret_long < 0 and ret_short < 0:
                 direction = -1.0
             else:
+                direction = 0.0
+            return direction * vol_scale, direction
+
+        if cfg.family == "trend_breakout":
+            # 30日通道突破 + 60日大趋势过滤（仅顺大势突破入场，15日反向通道离场）
+            trend_win = min(len(closes) - 1, max(cfg.slow_window * 2, 60))
+            ma_trend = sum(closes[-trend_win:]) / trend_win
+            entry_bars = bars_so_far[-(cfg.slow_window + 1):-1]
+            exit_bars = bars_so_far[-(cfg.fast_window + 1):-1]
+            last_close = bars_so_far[-1].close
+            direction = prev_direction
+            if last_close > max(b.high for b in entry_bars) and last_close > ma_trend:
+                direction = 1.0
+            elif last_close < min(b.low for b in entry_bars) and last_close < ma_trend:
+                direction = -1.0
+            elif prev_direction > 0 and last_close < min(b.low for b in exit_bars):
+                direction = 0.0
+            elif prev_direction < 0 and last_close > max(b.high for b in exit_bars):
                 direction = 0.0
             return direction * vol_scale, direction
 
@@ -467,20 +488,30 @@ class AutoDeploymentAgent:
 
 
 # -----------------------------
-# 7. PortfolioOptimizerAgent（v5 跨时区周频相关性 + 归一化后真实 VRP 现金缓冲）
+# 7. PortfolioOptimizerAgent（v6 夏普质量倾斜 + 债汇封顶 + 动态目标波动率杠杆引擎）
 # -----------------------------
 class PortfolioOptimizerAgent:
     def __init__(
         self,
         portfolio_capital: float = 1000000.0,
         corr_threshold: float = 0.50,
-        max_single_weight: float = 0.18,
+        max_single_weight: float = 0.20,
+        max_defensive_weight: float = 0.18,
         vrp_equity_scale_inverted: float = 0.75,
+        target_portfolio_vol: float = 0.12,
+        max_portfolio_leverage: float = 3.0,
+        financing_rate_annual: float = 0.020,
+        max_drawdown_limit: float = 0.20,
     ):
         self.portfolio_capital = portfolio_capital
         self.corr_threshold = corr_threshold
         self.max_single_weight = max_single_weight
+        self.max_defensive_weight = max_defensive_weight
         self.vrp_equity_scale_inverted = vrp_equity_scale_inverted
+        self.target_portfolio_vol = target_portfolio_vol
+        self.max_portfolio_leverage = max_portfolio_leverage
+        self.financing_rate_annual = financing_rate_annual
+        self.max_drawdown_limit = max_drawdown_limit
 
     @staticmethod
     def _pearson(xs: List[float], ys: List[float]) -> float:
@@ -506,6 +537,30 @@ class PortfolioOptimizerAgent:
                 continue
             weekly_comp[wk] = (1.0 + weekly_comp.get(wk, 0.0)) * (1.0 + ret_map[d_str]) - 1.0
         return weekly_comp
+
+    @staticmethod
+    def _summarize_curve(port_rets: List[float], final_eq: float, init_cap: float, max_dd: float) -> Dict[str, float]:
+        n_days = max(1, len(port_rets))
+        total_ret = (final_eq / init_cap) - 1.0
+        ann_ret = (1.0 + total_ret) ** (252.0 / n_days) - 1.0 if total_ret > -0.99 else -1.0
+        mean_pr = sum(port_rets) / n_days
+        std_pr = math.sqrt(sum((r - mean_pr) ** 2 for r in port_rets) / max(1, n_days - 1))
+        ann_vol = std_pr * math.sqrt(252.0)
+        sharpe = (mean_pr / std_pr) * math.sqrt(252.0) if std_pr > 1e-10 else 0.0
+        downside = [r for r in port_rets if r < 0]
+        down_std = math.sqrt(sum(r ** 2 for r in downside) / max(1, len(downside))) if downside else 0.0
+        sortino = (mean_pr / down_std) * math.sqrt(252.0) if down_std > 1e-10 else 0.0
+        calmar = (ann_ret / max_dd) if max_dd > 1e-6 else 0.0
+        return {
+            "total_return": round(total_ret, 4),
+            "annualized_return": round(ann_ret, 4),
+            "annualized_vol": round(ann_vol, 4),
+            "sharpe": round(sharpe, 3),
+            "sortino": round(sortino, 3),
+            "calmar": round(calmar, 3),
+            "max_drawdown": round(max_dd, 4),
+            "final_equity": round(final_eq, 2),
+        }
 
     def optimize_and_simulate(
         self,
@@ -547,11 +602,13 @@ class PortfolioOptimizerAgent:
                         "overlap_weeks": len(c_wks),
                     })
 
-        # 2. 第一步：风险平价 + 双频相关性聚类降权 + 归一化（未施加 VRP 缩仓）
+        # 2. 风险平价 × 夏普质量倾斜 × 双频相关性聚类降权
         raw_weights: Dict[str, float] = {}
         vol_map: Dict[str, float] = {}
+        market_by_sym: Dict[str, str] = {}
         for a in valid:
             s = str(a["symbol"])
+            market_by_sym[s] = str(a.get("market", ""))
             rets = list(ret_maps[s].values())
             mean_r = sum(rets) / len(rets)
             ann_vol = max(0.05, math.sqrt(sum((r - mean_r) ** 2 for r in rets) / max(1, len(rets) - 1)) * math.sqrt(252.0))
@@ -559,29 +616,58 @@ class PortfolioOptimizerAgent:
 
             excess_corr = sum(max(0.0, eff_corr[s][other] - self.corr_threshold) for other in syms if other != s)
             corr_penalty = 1.0 / (1.0 + 1.8 * excess_corr)
-            raw_weights[s] = (float(a["allocation_ratio"]) * corr_penalty) / ann_vol
+            oos_sharpe = float(a.get("oos_sharpe", 0.5) or 0.5)
+            quality_tilt = min(1.80, max(0.65, 0.70 + 0.55 * max(0.0, oos_sharpe)))
+            raw_weights[s] = (float(a["allocation_ratio"]) * corr_penalty * quality_tilt) / ann_vol
 
+        # 归一化 + 单品种封顶
         total_raw = sum(raw_weights.values())
         weights: Dict[str, float] = {}
         if total_raw > 0:
             for s, rw in raw_weights.items():
                 weights[s] = min(self.max_single_weight, rw / total_raw)
 
-        # 3. 第二步：在归一化之后施加 VRP 美股保护缩仓，释放的权重真实留作现金/Put 对冲缓冲！
+        # 3. 防御型债汇大类权重封顶（防止 TLT/UUP 低波资产稀释高夏普趋势引擎）
+        defensive_markets = {"MACRO_RATES", "MACRO_FX", "US_BOND", "US_FX"}
+        def_syms = [s for s in syms if market_by_sym.get(s) in defensive_markets]
+        non_def_syms = [s for s in syms if s not in def_syms]
+        def_sum = sum(weights.get(s, 0.0) for s in def_syms)
+        defensive_capped = False
+        if def_syms and non_def_syms and def_sum > self.max_defensive_weight:
+            defensive_capped = True
+            scale_def = self.max_defensive_weight / def_sum
+            freed = def_sum - self.max_defensive_weight
+            for s in def_syms:
+                weights[s] *= scale_def
+            non_def_sum = sum(weights.get(s, 0.0) for s in non_def_syms)
+            if non_def_sum > 0:
+                for s in non_def_syms:
+                    add_w = freed * (weights[s] / non_def_sum)
+                    weights[s] = min(self.max_single_weight, weights[s] + add_w)
+
+        # 再归一化到 <= 1.0（在施加 VRP 真实留现前）
+        pre_vrp_sum = sum(weights.values())
+        if pre_vrp_sum > 1.0:
+            for s in list(weights.keys()):
+                weights[s] /= pre_vrp_sum
+
+        # 4. 归一化后施加 VRP 美股保护缩仓，释放的权重真实留作现金/Put 对冲缓冲
         vrp_inverted = (vrp_pct is not None) and (vrp_pct <= -2.0)
-        market_by_sym = {str(a["symbol"]): str(a.get("market", "")) for a in valid}
         if vrp_inverted:
             for s in list(weights.keys()):
                 if market_by_sym.get(s) == "US_EQUITY":
                     weights[s] = round(weights[s] * self.vrp_equity_scale_inverted, 4)
+                else:
+                    weights[s] = round(weights[s], 4)
         else:
             for s in list(weights.keys()):
                 weights[s] = round(weights[s], 4)
 
         total_invested = round(sum(weights.values()), 4)
         cash_buffer = round(max(0.0, 1.0 - total_invested), 4)
+        defensive_final = round(sum(weights.get(s, 0.0) for s in def_syms), 4)
 
-        # 4. 合成统一组合净值曲线
+        # 5. 合成 1.0x 无杠杆基准组合曲线
         all_dates = sorted({d for m in ret_maps.values() for d in m.keys()})
         min_active = max(1, int(len(valid) * 0.5))
         eval_dates = [d for d in all_dates if sum(1 for s in syms if d in ret_maps[s]) >= min_active]
@@ -600,16 +686,58 @@ class PortfolioOptimizerAgent:
             port_rets.append(day_r)
             port_curve.append((d, round(eq, 2)))
 
-        n_days = max(1, len(port_rets))
-        total_ret = (eq / self.portfolio_capital) - 1.0
-        ann_ret = (1.0 + total_ret) ** (252.0 / n_days) - 1.0 if total_ret > -0.99 else -1.0
-        mean_pr = sum(port_rets) / n_days
-        std_pr = math.sqrt(sum((r - mean_pr) ** 2 for r in port_rets) / max(1, n_days - 1))
-        sharpe = (mean_pr / std_pr) * math.sqrt(252.0) if std_pr > 1e-10 else 0.0
-        downside = [r for r in port_rets if r < 0]
-        down_std = math.sqrt(sum(r ** 2 for r in downside) / max(1, len(downside))) if downside else 0.0
-        sortino = (mean_pr / down_std) * math.sqrt(252.0) if down_std > 1e-10 else 0.0
-        calmar = (ann_ret / max_dd) if max_dd > 1e-6 else 0.0
+        base_metrics = self._summarize_curve(port_rets, eq, self.portfolio_capital, max_dd)
+
+        # 6. v6 核心：动态组合级目标波动率杠杆引擎（严格无未来函数 + 4.5% 年化融资成本 + 回撤阶梯降杠杆 + 20% 硬熔断）
+        vt_eq, vt_peak, vt_max_dd = self.portfolio_capital, self.portfolio_capital, 0.0
+        vt_rets: List[float] = []
+        vt_curve: List[Tuple[str, float]] = []
+        lev_history: List[float] = []
+        vt_killed = False
+        daily_fin_rate = self.financing_rate_annual / 252.0
+
+        for idx, d in enumerate(eval_dates):
+            base_r = port_rets[idx]
+            cur_dd = (vt_peak - vt_eq) / vt_peak if vt_peak > 0 else 0.0
+
+            if vt_killed or cur_dd >= self.max_drawdown_limit:
+                vt_killed = True
+                eff_lev = 0.0
+            else:
+                # 仅使用过去 20 日已实现波动率计算当日目标杠杆（零未来函数）
+                if idx >= 20:
+                    win_r = port_rets[idx - 20:idx]
+                    m_w = sum(win_r) / len(win_r)
+                    rv_20 = math.sqrt(sum((x - m_w) ** 2 for x in win_r) / max(1, len(win_r) - 1)) * math.sqrt(252.0)
+                    raw_lev = self.target_portfolio_vol / max(rv_20, 0.03)
+                else:
+                    raw_lev = min(1.5, self.max_portfolio_leverage)
+
+                eff_lev = max(1.0, min(self.max_portfolio_leverage, raw_lev))
+                # 回撤阶梯降杠杆护栏（死守 20% 红线）
+                if cur_dd >= 0.14:
+                    eff_lev = min(eff_lev, 0.5)
+                elif cur_dd >= 0.10:
+                    eff_lev = min(eff_lev, 1.0)
+                elif cur_dd >= 0.06:
+                    eff_lev = min(eff_lev, 1.5)
+
+            fin_cost = max(0.0, eff_lev - 1.0) * daily_fin_rate
+            lev_r = eff_lev * base_r - fin_cost
+            vt_eq *= (1.0 + lev_r)
+            if vt_eq > vt_peak:
+                vt_peak = vt_eq
+            dd_now = (vt_peak - vt_eq) / vt_peak if vt_peak > 0 else 0.0
+            if dd_now > vt_max_dd:
+                vt_max_dd = dd_now
+            vt_rets.append(lev_r)
+            vt_curve.append((d, round(vt_eq, 2)))
+            lev_history.append(eff_lev)
+
+        vt_metrics = self._summarize_curve(vt_rets, vt_eq, self.portfolio_capital, vt_max_dd)
+        avg_lev = round(sum(lev_history) / max(1, len(lev_history)), 2)
+        cur_lev = round(lev_history[-1], 2) if lev_history else 1.0
+        max_lev = round(max(lev_history), 2) if lev_history else 1.0
 
         return {
             "status": "PORTFOLIO_ACTIVE",
@@ -618,6 +746,8 @@ class PortfolioOptimizerAgent:
             "portfolio_capital": self.portfolio_capital,
             "total_invested_weight": total_invested,
             "cash_buffer_weight": cash_buffer,
+            "defensive_bond_fx_weight": defensive_final,
+            "defensive_capped": defensive_capped,
             "vrp_hedge_triggered": vrp_inverted,
             "vrp_note": (
                 f"VRP={vrp_pct:+.2f}% 倒挂避险区：美股仓位已实打实缩至 {self.vrp_equity_scale_inverted:.0%}，保留 {cash_buffer:.1%} 真实对冲现金垫"
@@ -627,20 +757,22 @@ class PortfolioOptimizerAgent:
             "weights": weights,
             "ann_vols": vol_map,
             "high_corr_pairs": sorted(high_corr_pairs, key=lambda x: abs(float(x["corr_effective"])), reverse=True),
-            "portfolio_metrics": {
-                "total_return": round(total_ret, 4),
-                "annualized_return": round(ann_ret, 4),
-                "sharpe": round(sharpe, 3),
-                "sortino": round(sortino, 3),
-                "calmar": round(calmar, 3),
-                "max_drawdown": round(max_dd, 4),
-                "final_equity": round(eq, 2),
-            },
+            "portfolio_metrics": base_metrics,
             "equity_curve": port_curve,
+            "vol_target_info": {
+                "target_vol_pct": round(self.target_portfolio_vol * 100.0, 1),
+                "max_leverage_cap": self.max_portfolio_leverage,
+                "avg_leverage": avg_lev,
+                "current_leverage": cur_lev,
+                "max_leverage_used": max_lev,
+                "financing_rate_pct": round(self.financing_rate_annual * 100.0, 2),
+                "killed_by_risk": vt_killed,
+            },
+            "vol_target_metrics": vt_metrics,
+            "vol_target_curve": vt_curve,
         }
 
 
-# -----------------------------
 # 8. CIOAgent
 # -----------------------------
 class CIOAgent:
@@ -689,7 +821,7 @@ class CIOAgent:
         selected_rets = returns_lookup.get(selected["strategy"], {}) if selected else {}
 
         report = {
-            "engine_version": "v5.0_global_macro_portfolio",
+            "engine_version": "v6.0_vol_target_alpha_portfolio",
             "generated_at": datetime.now().isoformat(timespec="seconds"),
             "data_source": csv_path if csv_path else "builtin_regime_simulation",
             "total_bars": len(bars),
