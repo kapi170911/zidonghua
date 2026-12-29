@@ -69,14 +69,15 @@
       "strategy": "TSMOM_Macro_120",
       "tier": "TIER_A_FULL",
       "allocation_ratio": 1.0,
-      "score": 3.0211,
-      "deployed_at": "2026-12-29"
+      "score": 3.0143,
+      "deployed_at": "2026-12-29",
+      "last_checked": "2026-12-29"
     },
     "CL=F": {
       "strategy": "VolTarget_Trend_15_45",
       "tier": "TIER_A_FULL",
       "allocation_ratio": 1.0,
-      "score": 1.4484,
+      "score": 1.4501,
       "deployed_at": "2026-12-29",
       "last_checked": "2026-12-29"
     },
@@ -85,13 +86,22 @@
       "tier": "TIER_A_FULL",
       "allocation_ratio": 1.0,
       "score": 0.6746,
-      "deployed_at": "2026-12-29"
+      "deployed_at": "2026-12-29",
+      "last_checked": "2026-12-29"
     },
     "UUP": {
       "strategy": "VolTarget_Trend_10_30",
       "tier": "TIER_B_HALF",
       "allocation_ratio": 0.5,
       "score": 0.3829,
+      "deployed_at": "2026-12-29",
+      "last_checked": "2026-12-29"
+    },
+    "BTC-USD": {
+      "strategy": "MeanRev_ZScore_15",
+      "tier": "TIER_B_HALF",
+      "allocation_ratio": 0.5,
+      "score": 0.2151,
       "deployed_at": "2026-12-29"
     }
   },
@@ -179,6 +189,12 @@
       "symbol": "UUP",
       "action": "AUTO_DEPLOYED",
       "note": "首次达标，自动上线 VolTarget_Trend_10_30（TIER_B_HALF，仓位系数 50%）"
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "BTC-USD",
+      "action": "AUTO_DEPLOYED",
+      "note": "首次达标，自动上线 MeanRev_ZScore_15（TIER_B_HALF，仓位系数 50%）"
     }
   ]
 }
