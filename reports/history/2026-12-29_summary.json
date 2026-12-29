@@ -1,17 +1,79 @@
 {
-  "engine_version": "v3.0",
-  "run_at_beijing": "2026-12-29 10:46:32",
+  "engine_version": "v4.0_portfolio_risk_parity",
+  "run_at_beijing": "2026-12-29 11:40:27",
   "funnel_counts": {
     "tier_a": 6,
     "tier_b": 4,
     "tier_c": 2
+  },
+  "portfolio": {
+    "status": "PORTFOLIO_ACTIVE",
+    "eval_period": "2023-06-28 -> 2026-12-28",
+    "eval_days": 884,
+    "portfolio_capital": 1000000.0,
+    "total_invested_weight": 1.0,
+    "cash_buffer_weight": 0.0,
+    "vrp_hedge_triggered": true,
+    "vrp_note": "VRP=-5.13% 处于倒挂避险区，美股风险预算自动缩减至 75%",
+    "weights": {
+      "SC0": 0.1329,
+      "AU0": 0.1499,
+      "CU0": 0.1051,
+      "V0": 0.0796,
+      "P0": 0.0928,
+      "SPY": 0.0705,
+      "QQQ": 0.0337,
+      "NVDA": 0.1213,
+      "GC=F": 0.1225,
+      "CL=F": 0.0917
+    },
+    "ann_vols": {
+      "SC0": 0.1467,
+      "AU0": 0.1301,
+      "CU0": 0.0928,
+      "V0": 0.1225,
+      "P0": 0.105,
+      "SPY": 0.1503,
+      "QQQ": 0.157,
+      "NVDA": 0.1206,
+      "GC=F": 0.1593,
+      "CL=F": 0.2128
+    },
+    "corr_penalties": {
+      "SC0": 1.0,
+      "AU0": 1.0,
+      "CU0": 1.0,
+      "V0": 1.0,
+      "P0": 1.0,
+      "SPY": 0.724,
+      "QQQ": 0.724,
+      "NVDA": 1.0,
+      "GC=F": 1.0,
+      "CL=F": 1.0
+    },
+    "high_corr_pairs": [
+      {
+        "pair": "SPY <-> QQQ",
+        "corr": 0.804,
+        "overlap_days": 502
+      }
+    ],
+    "portfolio_metrics": {
+      "total_return": 0.3778,
+      "annualized_return": 0.0957,
+      "sharpe": 2.051,
+      "sortino": 1.971,
+      "calmar": 2.674,
+      "max_drawdown": 0.0358,
+      "final_equity": 1377810.22
+    }
   },
   "options_vol_monitor": {
     "spy_spot": 738.58,
     "rv20_pct": 20.56,
     "vix_pct": 15.43,
     "vrp_pct": -5.13,
-    "regime": "倒挂避险区（暂停卖方，适合买权对冲）",
+    "regime": "倒挂避险区（已自动触发美股 75% 保护缩仓）",
     "atm_30d_put_ref": {
       "price": 11.979,
       "delta": -0.4652,
@@ -38,8 +100,8 @@
       "num_trades": 115,
       "final_equity": 130970.17,
       "killed_by_risk": false,
-      "deploy_action": "AUTO_DEPLOYED",
-      "deploy_note": "首次达标，自动上线 VolTarget_Trend_15_45（TIER_A_FULL，仓位系数 100%）"
+      "deploy_action": "HOLD",
+      "deploy_note": "继续持有 VolTarget_Trend_15_45(TIER_A_FULL)"
     },
     {
       "symbol": "AU0",
@@ -58,8 +120,8 @@
       "num_trades": 181,
       "final_equity": 230306.33,
       "killed_by_risk": false,
-      "deploy_action": "AUTO_DEPLOYED",
-      "deploy_note": "首次达标，自动上线 VolTarget_Trend_20_60（TIER_A_FULL，仓位系数 100%）"
+      "deploy_action": "HOLD",
+      "deploy_note": "继续持有 VolTarget_Trend_20_60(TIER_A_FULL)"
     },
     {
       "symbol": "CU0",
@@ -78,8 +140,8 @@
       "num_trades": 326,
       "final_equity": 134574.73,
       "killed_by_risk": false,
-      "deploy_action": "AUTO_DEPLOYED",
-      "deploy_note": "首次达标，自动上线 Efficiency_DualMom_20_60（TIER_B_HALF，仓位系数 50%）"
+      "deploy_action": "HOLD",
+      "deploy_note": "继续持有 Efficiency_DualMom_20_60(TIER_B_HALF)"
     },
     {
       "symbol": "AL0",
@@ -118,8 +180,8 @@
       "num_trades": 217,
       "final_equity": 152076.83,
       "killed_by_risk": false,
-      "deploy_action": "AUTO_DEPLOYED",
-      "deploy_note": "首次达标，自动上线 VolTarget_Trend_10_30（TIER_B_HALF，仓位系数 50%）"
+      "deploy_action": "HOLD",
+      "deploy_note": "继续持有 VolTarget_Trend_10_30(TIER_B_HALF)"
     },
     {
       "symbol": "M0",
@@ -158,8 +220,8 @@
       "num_trades": 238,
       "final_equity": 140583.81,
       "killed_by_risk": false,
-      "deploy_action": "AUTO_DEPLOYED",
-      "deploy_note": "首次达标，自动上线 Donchian_Breakout_20_10（TIER_B_HALF，仓位系数 50%）"
+      "deploy_action": "HOLD",
+      "deploy_note": "继续持有 Donchian_Breakout_20_10(TIER_B_HALF)"
     },
     {
       "symbol": "SPY",
@@ -176,10 +238,10 @@
       "oos_sharpe": 0.616,
       "oos_max_dd": 0.1211,
       "num_trades": 55,
-      "final_equity": 117574.35,
+      "final_equity": 117574.38,
       "killed_by_risk": false,
-      "deploy_action": "AUTO_DEPLOYED",
-      "deploy_note": "首次达标，自动上线 VolTarget_Trend_10_30（TIER_A_FULL，仓位系数 100%）"
+      "deploy_action": "HOLD",
+      "deploy_note": "继续持有 VolTarget_Trend_10_30(TIER_A_FULL)"
     },
     {
       "symbol": "QQQ",
@@ -196,10 +258,10 @@
       "oos_sharpe": 0.353,
       "oos_max_dd": 0.1557,
       "num_trades": 84,
-      "final_equity": 108944.01,
+      "final_equity": 108944.09,
       "killed_by_risk": false,
-      "deploy_action": "AUTO_DEPLOYED",
-      "deploy_note": "首次达标，自动上线 VolTarget_Trend_10_30（TIER_B_HALF，仓位系数 50%）"
+      "deploy_action": "HOLD",
+      "deploy_note": "继续持有 VolTarget_Trend_10_30(TIER_B_HALF)"
     },
     {
       "symbol": "NVDA",
@@ -211,15 +273,15 @@
       "tier_label": "Tier A 正式满仓",
       "cleaned_bars": 0,
       "allocation_ratio": 1.0,
-      "selected_strategy": "Efficiency_DualMom_20_60",
-      "oos_return": 0.167,
-      "oos_sharpe": 0.644,
-      "oos_max_dd": 0.1031,
-      "num_trades": 76,
-      "final_equity": 116697.26,
+      "selected_strategy": "MeanRev_ZScore_20",
+      "oos_return": 0.2562,
+      "oos_sharpe": 1.01,
+      "oos_max_dd": 0.1378,
+      "num_trades": 98,
+      "final_equity": 125622.23,
       "killed_by_risk": false,
-      "deploy_action": "AUTO_DEPLOYED",
-      "deploy_note": "首次达标，自动上线 Efficiency_DualMom_20_60（TIER_A_FULL，仓位系数 100%）"
+      "deploy_action": "AUTO_REPLACED",
+      "deploy_note": "自动替换：Efficiency_DualMom_20_60(TIER_A_FULL, 0.63) -> MeanRev_ZScore_20(TIER_A_FULL, 0.95)"
     },
     {
       "symbol": "GC=F",
@@ -232,14 +294,14 @@
       "cleaned_bars": 0,
       "allocation_ratio": 1.0,
       "selected_strategy": "VolTarget_Trend_20_60",
-      "oos_return": 0.5385,
-      "oos_sharpe": 1.433,
+      "oos_return": 0.5386,
+      "oos_sharpe": 1.434,
       "oos_max_dd": 0.1553,
       "num_trades": 52,
-      "final_equity": 153850.64,
+      "final_equity": 153863.94,
       "killed_by_risk": false,
-      "deploy_action": "AUTO_DEPLOYED",
-      "deploy_note": "首次达标，自动上线 VolTarget_Trend_20_60（TIER_A_FULL，仓位系数 100%）"
+      "deploy_action": "HOLD",
+      "deploy_note": "继续持有 VolTarget_Trend_20_60(TIER_A_FULL)"
     },
     {
       "symbol": "CL=F",
@@ -252,14 +314,14 @@
       "cleaned_bars": 0,
       "allocation_ratio": 1.0,
       "selected_strategy": "VolTarget_Trend_15_45",
-      "oos_return": 0.5799,
-      "oos_sharpe": 1.183,
+      "oos_return": 0.5802,
+      "oos_sharpe": 1.184,
       "oos_max_dd": 0.1202,
       "num_trades": 106,
-      "final_equity": 157987.01,
+      "final_equity": 158023.95,
       "killed_by_risk": false,
-      "deploy_action": "AUTO_DEPLOYED",
-      "deploy_note": "首次达标，自动上线 VolTarget_Trend_15_45（TIER_A_FULL，仓位系数 100%）"
+      "deploy_action": "HOLD",
+      "deploy_note": "继续持有 VolTarget_Trend_15_45(TIER_A_FULL)"
     }
   ]
 }

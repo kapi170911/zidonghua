@@ -1,0 +1,62 @@
+{
+  "status": "PORTFOLIO_ACTIVE",
+  "eval_period": "2023-06-28 -> 2026-12-28",
+  "eval_days": 884,
+  "portfolio_capital": 1000000.0,
+  "total_invested_weight": 1.0,
+  "cash_buffer_weight": 0.0,
+  "vrp_hedge_triggered": true,
+  "vrp_note": "VRP=-5.13% 处于倒挂避险区，美股风险预算自动缩减至 75%",
+  "weights": {
+    "SC0": 0.1329,
+    "AU0": 0.1499,
+    "CU0": 0.1051,
+    "V0": 0.0796,
+    "P0": 0.0928,
+    "SPY": 0.0705,
+    "QQQ": 0.0337,
+    "NVDA": 0.1213,
+    "GC=F": 0.1225,
+    "CL=F": 0.0917
+  },
+  "ann_vols": {
+    "SC0": 0.1467,
+    "AU0": 0.1301,
+    "CU0": 0.0928,
+    "V0": 0.1225,
+    "P0": 0.105,
+    "SPY": 0.1503,
+    "QQQ": 0.157,
+    "NVDA": 0.1206,
+    "GC=F": 0.1593,
+    "CL=F": 0.2128
+  },
+  "corr_penalties": {
+    "SC0": 1.0,
+    "AU0": 1.0,
+    "CU0": 1.0,
+    "V0": 1.0,
+    "P0": 1.0,
+    "SPY": 0.724,
+    "QQQ": 0.724,
+    "NVDA": 1.0,
+    "GC=F": 1.0,
+    "CL=F": 1.0
+  },
+  "high_corr_pairs": [
+    {
+      "pair": "SPY <-> QQQ",
+      "corr": 0.804,
+      "overlap_days": 502
+    }
+  ],
+  "portfolio_metrics": {
+    "total_return": 0.3778,
+    "annualized_return": 0.0957,
+    "sharpe": 2.051,
+    "sortino": 1.971,
+    "calmar": 2.674,
+    "max_drawdown": 0.0358,
+    "final_equity": 1377810.22
+  }
+}
