@@ -1,31 +1,33 @@
 {
-  "engine_version": "v4.0_portfolio_risk_parity",
-  "run_at_beijing": "2026-12-29 11:40:27",
+  "engine_version": "v5.0_global_macro_portfolio",
+  "run_at_beijing": "2026-12-29 13:44:59",
   "funnel_counts": {
-    "tier_a": 6,
-    "tier_b": 4,
-    "tier_c": 2
+    "tier_a": 7,
+    "tier_b": 5,
+    "tier_c": 3
   },
   "portfolio": {
     "status": "PORTFOLIO_ACTIVE",
-    "eval_period": "2023-06-28 -> 2026-12-28",
-    "eval_days": 884,
+    "eval_period": "2024-12-26 -> 2026-12-28",
+    "eval_days": 504,
     "portfolio_capital": 1000000.0,
-    "total_invested_weight": 1.0,
-    "cash_buffer_weight": 0.0,
+    "total_invested_weight": 0.9491,
+    "cash_buffer_weight": 0.0509,
     "vrp_hedge_triggered": true,
-    "vrp_note": "VRP=-5.13% 处于倒挂避险区，美股风险预算自动缩减至 75%",
+    "vrp_note": "VRP=-5.13% 倒挂避险区：美股仓位已实打实缩至 75%，保留 5.1% 真实对冲现金垫",
     "weights": {
-      "SC0": 0.1329,
-      "AU0": 0.1499,
-      "CU0": 0.1051,
-      "V0": 0.0796,
-      "P0": 0.0928,
-      "SPY": 0.0705,
-      "QQQ": 0.0337,
-      "NVDA": 0.1213,
-      "GC=F": 0.1225,
-      "CL=F": 0.0917
+      "SC0": 0.09580845621333621,
+      "AU0": 0.09284523530306243,
+      "CU0": 0.07574936714773747,
+      "V0": 0.05738808743987106,
+      "P0": 0.06692275803071952,
+      "SPY": 0.0442,
+      "QQQ": 0.0211,
+      "NVDA": 0.0875,
+      "GC=F": 0.06773291902705061,
+      "CL=F": 0.06601915014492657,
+      "TLT": 0.17313318036303724,
+      "UUP": 0.10074284240556103
     },
     "ann_vols": {
       "SC0": 0.1467,
@@ -36,36 +38,35 @@
       "SPY": 0.1503,
       "QQQ": 0.157,
       "NVDA": 0.1206,
-      "GC=F": 0.1593,
-      "CL=F": 0.2128
-    },
-    "corr_penalties": {
-      "SC0": 1.0,
-      "AU0": 1.0,
-      "CU0": 1.0,
-      "V0": 1.0,
-      "P0": 1.0,
-      "SPY": 0.724,
-      "QQQ": 0.724,
-      "NVDA": 1.0,
-      "GC=F": 1.0,
-      "CL=F": 1.0
+      "GC=F": 0.1783,
+      "CL=F": 0.2129,
+      "TLT": 0.0812,
+      "UUP": 0.0698
     },
     "high_corr_pairs": [
       {
         "pair": "SPY <-> QQQ",
-        "corr": 0.804,
-        "overlap_days": 502
+        "corr_effective": 0.827,
+        "corr_daily": 0.804,
+        "corr_weekly": 0.827,
+        "overlap_weeks": 106
+      },
+      {
+        "pair": "AU0 <-> GC=F",
+        "corr_effective": 0.591,
+        "corr_daily": 0.381,
+        "corr_weekly": 0.591,
+        "overlap_weeks": 105
       }
     ],
     "portfolio_metrics": {
-      "total_return": 0.3778,
-      "annualized_return": 0.0957,
-      "sharpe": 2.051,
-      "sortino": 1.971,
-      "calmar": 2.674,
-      "max_drawdown": 0.0358,
-      "final_equity": 1377810.22
+      "total_return": 0.2273,
+      "annualized_return": 0.1078,
+      "sharpe": 2.647,
+      "sortino": 2.652,
+      "calmar": 4.422,
+      "max_drawdown": 0.0244,
+      "final_equity": 1227276.64
     }
   },
   "options_vol_monitor": {
@@ -73,7 +74,7 @@
     "rv20_pct": 20.56,
     "vix_pct": 15.43,
     "vrp_pct": -5.13,
-    "regime": "倒挂避险区（已自动触发美股 75% 保护缩仓）",
+    "regime": "倒挂避险区（美股实打实缩至 75%，释放真实对冲现金垫）",
     "atm_30d_put_ref": {
       "price": 11.979,
       "delta": -0.4652,
@@ -238,7 +239,7 @@
       "oos_sharpe": 0.616,
       "oos_max_dd": 0.1211,
       "num_trades": 55,
-      "final_equity": 117574.38,
+      "final_equity": 117574.32,
       "killed_by_risk": false,
       "deploy_action": "HOLD",
       "deploy_note": "继续持有 VolTarget_Trend_10_30(TIER_A_FULL)"
@@ -258,7 +259,7 @@
       "oos_sharpe": 0.353,
       "oos_max_dd": 0.1557,
       "num_trades": 84,
-      "final_equity": 108944.09,
+      "final_equity": 108944.11,
       "killed_by_risk": false,
       "deploy_action": "HOLD",
       "deploy_note": "继续持有 VolTarget_Trend_10_30(TIER_B_HALF)"
@@ -278,10 +279,10 @@
       "oos_sharpe": 1.01,
       "oos_max_dd": 0.1378,
       "num_trades": 98,
-      "final_equity": 125622.23,
+      "final_equity": 125622.28,
       "killed_by_risk": false,
-      "deploy_action": "AUTO_REPLACED",
-      "deploy_note": "自动替换：Efficiency_DualMom_20_60(TIER_A_FULL, 0.63) -> MeanRev_ZScore_20(TIER_A_FULL, 0.95)"
+      "deploy_action": "HOLD",
+      "deploy_note": "继续持有 MeanRev_ZScore_20(TIER_A_FULL)"
     },
     {
       "symbol": "GC=F",
@@ -293,15 +294,15 @@
       "tier_label": "Tier A 正式满仓",
       "cleaned_bars": 0,
       "allocation_ratio": 1.0,
-      "selected_strategy": "VolTarget_Trend_20_60",
-      "oos_return": 0.5386,
-      "oos_sharpe": 1.434,
-      "oos_max_dd": 0.1553,
-      "num_trades": 52,
-      "final_equity": 153863.94,
+      "selected_strategy": "TSMOM_Macro_120",
+      "oos_return": 0.9919,
+      "oos_sharpe": 2.023,
+      "oos_max_dd": 0.0876,
+      "num_trades": 66,
+      "final_equity": 199193.57,
       "killed_by_risk": false,
-      "deploy_action": "HOLD",
-      "deploy_note": "继续持有 VolTarget_Trend_20_60(TIER_A_FULL)"
+      "deploy_action": "AUTO_REPLACED",
+      "deploy_note": "自动替换：VolTarget_Trend_20_60(TIER_A_FULL, 1.54) -> TSMOM_Macro_120(TIER_A_FULL, 3.02)"
     },
     {
       "symbol": "CL=F",
@@ -314,14 +315,74 @@
       "cleaned_bars": 0,
       "allocation_ratio": 1.0,
       "selected_strategy": "VolTarget_Trend_15_45",
-      "oos_return": 0.5802,
-      "oos_sharpe": 1.184,
+      "oos_return": 0.5672,
+      "oos_sharpe": 1.164,
       "oos_max_dd": 0.1202,
-      "num_trades": 106,
-      "final_equity": 158023.95,
+      "num_trades": 107,
+      "final_equity": 156721.49,
       "killed_by_risk": false,
       "deploy_action": "HOLD",
       "deploy_note": "继续持有 VolTarget_Trend_15_45(TIER_A_FULL)"
+    },
+    {
+      "symbol": "TLT",
+      "name": "20年期美债 ETF",
+      "en_name": "US 20Y Bond",
+      "exchange": "NASDAQ",
+      "market": "MACRO_RATES",
+      "tier": "TIER_A_FULL",
+      "tier_label": "Tier A 正式满仓",
+      "cleaned_bars": 0,
+      "allocation_ratio": 1.0,
+      "selected_strategy": "MeanRev_ZScore_20",
+      "oos_return": 0.1008,
+      "oos_sharpe": 0.635,
+      "oos_max_dd": 0.0693,
+      "num_trades": 73,
+      "final_equity": 110084.15,
+      "killed_by_risk": false,
+      "deploy_action": "AUTO_DEPLOYED",
+      "deploy_note": "首次达标，自动上线 MeanRev_ZScore_20（TIER_A_FULL，仓位系数 100%）"
+    },
+    {
+      "symbol": "UUP",
+      "name": "美元指数 ETF",
+      "en_name": "US Dollar",
+      "exchange": "NYSE",
+      "market": "MACRO_FX",
+      "tier": "TIER_B_HALF",
+      "tier_label": "Tier B 半仓观察",
+      "cleaned_bars": 0,
+      "allocation_ratio": 0.5,
+      "selected_strategy": "VolTarget_Trend_10_30",
+      "oos_return": 0.0615,
+      "oos_sharpe": 0.464,
+      "oos_max_dd": 0.0852,
+      "num_trades": 18,
+      "final_equity": 106151.95,
+      "killed_by_risk": false,
+      "deploy_action": "AUTO_DEPLOYED",
+      "deploy_note": "首次达标，自动上线 VolTarget_Trend_10_30（TIER_B_HALF，仓位系数 50%）"
+    },
+    {
+      "symbol": "BTC-USD",
+      "name": "比特币",
+      "en_name": "Bitcoin",
+      "exchange": "CRYPTO",
+      "market": "DIGITAL_ASSET",
+      "tier": "TIER_C_VETO",
+      "tier_label": "Tier C 淘汰",
+      "cleaned_bars": 0,
+      "allocation_ratio": 0.0,
+      "selected_strategy": "空仓(最优候选:MeanRev_ZScore_15)",
+      "oos_return": 0.0765,
+      "oos_sharpe": 0.299,
+      "oos_max_dd": 0.0828,
+      "num_trades": 129,
+      "final_equity": 107653.32,
+      "killed_by_risk": false,
+      "deploy_action": "STAY_CASH",
+      "deploy_note": "暂无达标策略，保持空仓"
     }
   ]
 }

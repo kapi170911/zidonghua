@@ -62,23 +62,37 @@
       "tier": "TIER_A_FULL",
       "allocation_ratio": 1.0,
       "score": 0.9544,
-      "deployed_at": "2026-12-29"
-    },
-    "GC=F": {
-      "strategy": "VolTarget_Trend_20_60",
-      "tier": "TIER_A_FULL",
-      "allocation_ratio": 1.0,
-      "score": 1.5104,
       "deployed_at": "2026-12-29",
       "last_checked": "2026-12-29"
+    },
+    "GC=F": {
+      "strategy": "TSMOM_Macro_120",
+      "tier": "TIER_A_FULL",
+      "allocation_ratio": 1.0,
+      "score": 3.0211,
+      "deployed_at": "2026-12-29"
     },
     "CL=F": {
       "strategy": "VolTarget_Trend_15_45",
       "tier": "TIER_A_FULL",
       "allocation_ratio": 1.0,
-      "score": 1.4793,
+      "score": 1.4484,
       "deployed_at": "2026-12-29",
       "last_checked": "2026-12-29"
+    },
+    "TLT": {
+      "strategy": "MeanRev_ZScore_20",
+      "tier": "TIER_A_FULL",
+      "allocation_ratio": 1.0,
+      "score": 0.6746,
+      "deployed_at": "2026-12-29"
+    },
+    "UUP": {
+      "strategy": "VolTarget_Trend_10_30",
+      "tier": "TIER_B_HALF",
+      "allocation_ratio": 0.5,
+      "score": 0.3829,
+      "deployed_at": "2026-12-29"
     }
   },
   "changelog": [
@@ -147,6 +161,24 @@
       "symbol": "NVDA",
       "action": "AUTO_REPLACED",
       "note": "自动替换：Efficiency_DualMom_20_60(TIER_A_FULL, 0.63) -> MeanRev_ZScore_20(TIER_A_FULL, 0.95)"
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "GC=F",
+      "action": "AUTO_REPLACED",
+      "note": "自动替换：VolTarget_Trend_20_60(TIER_A_FULL, 1.54) -> TSMOM_Macro_120(TIER_A_FULL, 3.02)"
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "TLT",
+      "action": "AUTO_DEPLOYED",
+      "note": "首次达标，自动上线 MeanRev_ZScore_20（TIER_A_FULL，仓位系数 100%）"
+    },
+    {
+      "date": "2026-12-29",
+      "symbol": "UUP",
+      "action": "AUTO_DEPLOYED",
+      "note": "首次达标，自动上线 VolTarget_Trend_10_30（TIER_B_HALF，仓位系数 50%）"
     }
   ]
 }

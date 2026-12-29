@@ -1,0 +1,63 @@
+{
+  "status": "PORTFOLIO_ACTIVE",
+  "eval_period": "2024-12-26 -> 2026-12-28",
+  "eval_days": 504,
+  "portfolio_capital": 1000000.0,
+  "total_invested_weight": 0.9491,
+  "cash_buffer_weight": 0.0509,
+  "vrp_hedge_triggered": true,
+  "vrp_note": "VRP=-5.13% 倒挂避险区：美股仓位已实打实缩至 75%，保留 5.1% 真实对冲现金垫",
+  "weights": {
+    "SC0": 0.09580845621333621,
+    "AU0": 0.09284523530306243,
+    "CU0": 0.07574936714773747,
+    "V0": 0.05738808743987106,
+    "P0": 0.06692275803071952,
+    "SPY": 0.0442,
+    "QQQ": 0.0211,
+    "NVDA": 0.0875,
+    "GC=F": 0.06773291902705061,
+    "CL=F": 0.06601915014492657,
+    "TLT": 0.17313318036303724,
+    "UUP": 0.10074284240556103
+  },
+  "ann_vols": {
+    "SC0": 0.1467,
+    "AU0": 0.1301,
+    "CU0": 0.0928,
+    "V0": 0.1225,
+    "P0": 0.105,
+    "SPY": 0.1503,
+    "QQQ": 0.157,
+    "NVDA": 0.1206,
+    "GC=F": 0.1783,
+    "CL=F": 0.2129,
+    "TLT": 0.0812,
+    "UUP": 0.0698
+  },
+  "high_corr_pairs": [
+    {
+      "pair": "SPY <-> QQQ",
+      "corr_effective": 0.827,
+      "corr_daily": 0.804,
+      "corr_weekly": 0.827,
+      "overlap_weeks": 106
+    },
+    {
+      "pair": "AU0 <-> GC=F",
+      "corr_effective": 0.591,
+      "corr_daily": 0.381,
+      "corr_weekly": 0.591,
+      "overlap_weeks": 105
+    }
+  ],
+  "portfolio_metrics": {
+    "total_return": 0.2273,
+    "annualized_return": 0.1078,
+    "sharpe": 2.647,
+    "sortino": 2.652,
+    "calmar": 4.422,
+    "max_drawdown": 0.0244,
+    "final_equity": 1227276.64
+  }
+}
