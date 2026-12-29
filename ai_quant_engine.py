@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
 """
-全自动 AI 量化交易工作组（v4 零依赖组合级模拟盘引擎）
----------------------------------------------------
-v4 核心升级（冲刺全球前列第二阶段 — 组合夏普跃升）：
-  1. 4 大低自由度策略族（8 个候选策略，趋势 + 突破 + 震荡过滤 + 均值回归）：
-     - VolTarget_Trend (10/30, 15/45, 20/60)
-     - Donchian_Breakout (20/10, 40/20)
-     - Efficiency_DualMom (20/60)
-     - MeanRev_ZScore (15, 20)：布林带/Z-Score 低频均值回归（带极端行情止损护栏），
-       专攻豆粕等震荡品种，与趋势策略形成天然负相关对冲。
-  2. 三级准入漏斗（Tier A 正式满仓 / Tier B 半仓观察 / Tier C 淘汰）+ 20% 硬回撤熔断永久锁定。
-  3. 完全托管自动替换引擎（AutoDeploymentAgent）。
-  4. 新增组合级风控与配仓官（PortfolioOptimizerAgent）：
-     - 按真实日期对齐全部达标资产的样本外日收益序列；
-     - 自动计算资产间皮尔逊相关性矩阵，对相关性 > 0.55 的同源资产（如沪金 vs COMEX 黄金、
-       沪油 vs WTI 原油、SPY vs QQQ）实施聚类降权，消除双倍敞口风险；
-     - 采用波动率倒数风险平价（Inverse-Volatility Risk Parity）+ 单品种 20% 上限配仓；
-     - 支持期权 VRP（VIX - RV20）信号自动联动美股仓位保护（倒挂避险区自动降权至 75%）；
-     - 输出统一组合净值曲线与组合级夏普/索提诺/卡玛/最大回撤指标。
+全自动 AI 量化交易工作组（v5 顶级多资产宏观组合引擎）
+-----------------------------------------------------
+v5 核心升级（冲刺全球前列第三阶段 — 跨时区去重 + 真实 VRP 对冲缓冲 + 五大策略族）：
+  1. 5 大低自由度机构策略族（10 个候选策略）：
+     - 族 1：VolTarget_Trend (10/30, 15/45, 20/60) — 波动率目标双均线趋势
+     - 族 2：Donchian_Breakout (20/10, 40/20) — 海龟通道突破
+     - 族 3：Efficiency_DualMom (20/60) — 考夫曼效率过滤双动量
+     - 族 4：MeanRev_ZScore (15, 20) — 布林带 Z-Score 均值回归（带防接飞刀护栏）
+     - 族 5（v5 新增）：TSMOM_Macro (60, 120) — 经典机构时间序列动量（AQR / Man AHL 标志性长周期宏观因子，
+       专攻国债 TLT、美元 UUP、黄金与另类资产主趋势）
+  2. 三级准入漏斗（Tier A 满仓 / Tier B 半仓 / Tier C 淘汰）+ 20% 硬回撤熔断永久锁定。
+  3. 组合级风控优化官（PortfolioOptimizerAgent v5）：
+     - **跨时区双频相关性矩阵**：同时计算日频与 5 日（周频）滚动收益相关性，取 max(|ρ_daily|, |ρ_weekly|)，
+       精准捕获中美 1 天时差下的同源资产（如 AU0 vs GC=F、SC0 vs CL=F），彻底消除隐性双倍敞口；
+     - **先归一化、后 VRP 缩仓**：在风险平价与相关性降权归一化之后，若 VRP <= -2.0%（倒挂避险区），
+       直接将美股仓位乘以 0.75，释放出的资金**真实留作现金/保护性 Put 对冲缓冲**，不再回流高风险资产。
 """
 
 from __future__ import annotations
@@ -46,15 +44,15 @@ class Bar:
 @dataclass
 class StrategyConfig:
     name: str
-    family: str                       # "vol_trend" | "donchian" | "efficiency_mom" | "mean_reversion"
+    family: str                       # "vol_trend" | "donchian" | "efficiency_mom" | "mean_reversion" | "tsmom"
     fast_window: int
     slow_window: int
     vol_window: int = 20
     target_vol_annual: float = 0.20
     er_threshold: float = 0.25
-    z_entry: float = 1.6              # 均值回归开仓 Z-Score 门槛
-    z_exit: float = 0.25              # 均值回归平仓 Z-Score 门槛
-    z_stop: float = 3.2               # 极端单边防接飞刀止损线
+    z_entry: float = 1.6
+    z_exit: float = 0.25
+    z_stop: float = 3.2
     commission_rate: float = 0.0004
     slippage_rate: float = 0.0005
 
@@ -82,14 +80,14 @@ class TierVerdict:
 
 
 # -----------------------------
-# 1. DataAgent（数据工程师）
+# 1. DataAgent
 # -----------------------------
 class DataAgent:
     def load(self, csv_path: Optional[str], n_bars: int = 500, seed: int = 42) -> List[Bar]:
         if csv_path:
             bars = self._load_csv(csv_path)
-            if len(bars) < 120:
-                raise ValueError(f"数据量不足（{len(bars)} 根），至少需要 120 根 K 线以支持样本外验证。")
+            if len(bars) < 150:
+                raise ValueError(f"数据量不足（{len(bars)} 根），至少需要 150 根 K 线以支持长周期因子与样本外验证。")
         else:
             bars = self._generate_regime_bars(n_bars=n_bars, seed=seed)
         self._validate(bars)
@@ -98,35 +96,33 @@ class DataAgent:
     def _load_csv(self, csv_path: str) -> List[Bar]:
         bars: List[Bar] = []
         with open(csv_path, "r", encoding="utf-8-sig") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                bars.append(
-                    Bar(
-                        date=str(row["date"]).strip(),
-                        open=float(row["open"]),
-                        high=float(row["high"]),
-                        low=float(row["low"]),
-                        close=float(row["close"]),
-                        volume=float(row.get("volume", 1.0) or 1.0),
-                    )
-                )
+            for row in csv.DictReader(f):
+                bars.append(Bar(
+                    date=str(row["date"]).strip(),
+                    open=float(row["open"]),
+                    high=float(row["high"]),
+                    low=float(row["low"]),
+                    close=float(row["close"]),
+                    volume=float(row.get("volume", 1.0) or 1.0),
+                ))
         return bars
 
     def _generate_regime_bars(self, n_bars: int, seed: int) -> List[Bar]:
         rng = random.Random(seed)
-        price = 100.0
-        dt = datetime(2025, 1, 1)
+        price, dt = 100.0, datetime(2025, 1, 1)
         bars: List[Bar] = []
         regimes = [(0.0018, 0.012), (0.0001, 0.015), (-0.0014, 0.017), (0.0020, 0.013), (-0.0003, 0.014)]
         for i in range(n_bars):
             mu, sigma = regimes[(i // 100) % len(regimes)]
-            ret = rng.gauss(mu, sigma)
             open_p = price
-            close_p = max(10.0, open_p * math.exp(ret))
+            close_p = max(10.0, open_p * math.exp(rng.gauss(mu, sigma)))
             spread = abs(close_p - open_p) * rng.uniform(0.2, 0.8) + open_p * rng.uniform(0.002, 0.006)
-            high_p = max(open_p, close_p) + spread * rng.uniform(0.3, 0.9)
-            low_p = max(1.0, min(open_p, close_p) - spread * rng.uniform(0.3, 0.9))
-            bars.append(Bar(dt.strftime("%Y-%m-%d"), round(open_p, 4), round(high_p, 4), round(low_p, 4), round(close_p, 4), round(rng.uniform(5000, 25000), 2)))
+            bars.append(Bar(
+                dt.strftime("%Y-%m-%d"), round(open_p, 4),
+                round(max(open_p, close_p) + spread * rng.uniform(0.3, 0.9), 4),
+                round(max(1.0, min(open_p, close_p) - spread * rng.uniform(0.3, 0.9)), 4),
+                round(close_p, 4), round(rng.uniform(5000, 25000), 2),
+            ))
             price = close_p
             dt += timedelta(days=1)
         return bars
@@ -141,7 +137,7 @@ class DataAgent:
 
 
 # -----------------------------
-# 2. ResearchAgent（v4 四大策略族研究员）
+# 2. ResearchAgent（v5 五大策略族）
 # -----------------------------
 class ResearchAgent:
     def propose_candidates(self) -> List[StrategyConfig]:
@@ -155,9 +151,12 @@ class ResearchAgent:
             StrategyConfig(name="Donchian_Breakout_40_20", family="donchian", fast_window=20, slow_window=40, vol_window=20, target_vol_annual=0.18),
             # 族 3：考夫曼效率系数过滤双动量
             StrategyConfig(name="Efficiency_DualMom_20_60", family="efficiency_mom", fast_window=20, slow_window=60, vol_window=20, target_vol_annual=0.18, er_threshold=0.25),
-            # 族 4（v4 新增）：布林带 Z-Score 均值回归（带极端行情止损护栏，专攻震荡品种并与趋势策略负相关对冲）
+            # 族 4：布林带 Z-Score 均值回归
             StrategyConfig(name="MeanRev_ZScore_15", family="mean_reversion", fast_window=15, slow_window=40, vol_window=20, target_vol_annual=0.16, z_entry=1.6, z_exit=0.25, z_stop=3.2),
             StrategyConfig(name="MeanRev_ZScore_20", family="mean_reversion", fast_window=20, slow_window=60, vol_window=20, target_vol_annual=0.16, z_entry=1.5, z_exit=0.25, z_stop=3.2),
+            # 族 5（v5 新增）：经典机构长周期时间序列动量（TSMOM，专攻宏观债/汇/大宗/另类资产趋势）
+            StrategyConfig(name="TSMOM_Macro_60", family="tsmom", fast_window=20, slow_window=60, vol_window=30, target_vol_annual=0.18),
+            StrategyConfig(name="TSMOM_Macro_120", family="tsmom", fast_window=30, slow_window=120, vol_window=40, target_vol_annual=0.18),
         ]
 
     @staticmethod
@@ -181,7 +180,6 @@ class ResearchAgent:
         vol_annual = ResearchAgent._calc_annual_vol(closes, cfg.vol_window)
         if vol_annual <= 1e-8:
             return 0.0, 0.0
-
         vol_scale = min(1.0, cfg.target_vol_annual / vol_annual)
 
         if cfg.family == "vol_trend":
@@ -215,21 +213,14 @@ class ResearchAgent:
             fast_ma = sum(closes[-cfg.fast_window:]) / cfg.fast_window
             slow_ma = sum(closes[-cfg.slow_window:]) / cfg.slow_window
             mom_ret = (closes[-1] / closes[-cfg.slow_window]) - 1.0
-            if fast_ma > slow_ma and mom_ret > 0:
-                direction = 1.0
-            elif fast_ma < slow_ma and mom_ret < 0:
-                direction = -1.0
-            else:
-                direction = 0.0
+            direction = 1.0 if (fast_ma > slow_ma and mom_ret > 0) else (-1.0 if (fast_ma < slow_ma and mom_ret < 0) else 0.0)
             return direction * vol_scale, direction
 
         if cfg.family == "mean_reversion":
-            # 仅在非强单边趋势（效率系数 ER < 0.45）时启用均值回归，防止强趋势接飞刀
             er_win = closes[-(cfg.fast_window + 1):]
             net_c = abs(er_win[-1] - er_win[0])
             path_l = sum(abs(er_win[i] - er_win[i - 1]) for i in range(1, len(er_win)))
             er = (net_c / path_l) if path_l > 1e-8 else 0.0
-
             win = closes[-cfg.fast_window:]
             mean_p = sum(win) / len(win)
             std_p = math.sqrt(sum((x - mean_p) ** 2 for x in win) / max(1, len(win) - 1))
@@ -238,7 +229,6 @@ class ResearchAgent:
             z = (closes[-1] - mean_p) / std_p
 
             direction = prev_direction
-            # 极端偏离止损或强趋势离场
             if abs(z) >= cfg.z_stop or er >= 0.48:
                 direction = 0.0
             elif prev_direction == 0.0:
@@ -252,11 +242,23 @@ class ResearchAgent:
                 direction = 0.0
             return direction * vol_scale, direction
 
+        if cfg.family == "tsmom":
+            # 机构级时间序列动量：过去 slow_window 日累计收益方向 + fast_window 日短期确认（双周期共振降假信号）
+            ret_long = (closes[-1] / closes[-cfg.slow_window]) - 1.0
+            ret_short = (closes[-1] / closes[-cfg.fast_window]) - 1.0
+            if ret_long > 0 and ret_short > 0:
+                direction = 1.0
+            elif ret_long < 0 and ret_short < 0:
+                direction = -1.0
+            else:
+                direction = 0.0
+            return direction * vol_scale, direction
+
         return 0.0, 0.0
 
 
 # -----------------------------
-# 3. RiskAgent（独立风控官 + 三级准入漏斗）
+# 3. RiskAgent
 # -----------------------------
 class RiskAgent:
     def __init__(self, initial_capital: float, max_drawdown_limit: float = 0.20, max_leverage: float = 1.0):
@@ -270,18 +272,15 @@ class RiskAgent:
         if equity > self.peak_equity:
             self.peak_equity = equity
         dd = (self.peak_equity - equity) / self.peak_equity if self.peak_equity > 0 else 1.0
-
         if self.kill_switch or dd >= self.max_drawdown_limit:
             self.kill_switch = True
             return 0.0, f"KILL_SWITCH_TRIGGERED (dd={dd:.2%} >= {self.max_drawdown_limit:.2%})"
-
         if dd >= self.max_drawdown_limit * 0.70:
             scale, status = 0.25, "RISK_REDUCED_75PCT"
         elif dd >= self.max_drawdown_limit * 0.50:
             scale, status = 0.50, "RISK_REDUCED_50PCT"
         else:
             scale, status = 1.0, "APPROVED"
-
         return max(-self.max_leverage, min(self.max_leverage, proposed_weight * scale)), status
 
     @staticmethod
@@ -298,7 +297,7 @@ class RiskAgent:
 
 
 # -----------------------------
-# 4. ExecutionAgent（模拟执行官）
+# 4. ExecutionAgent
 # -----------------------------
 class ExecutionAgent:
     def __init__(self, initial_capital: float, commission_rate: float, slippage_rate: float):
@@ -323,18 +322,13 @@ class ExecutionAgent:
         side = "BUY" if delta_units > 0 else "SELL"
         exec_price = price * (1.0 + self.slippage_rate) if side == "BUY" else price * (1.0 - self.slippage_rate)
         fee = abs(delta_units) * exec_price * self.commission_rate
-
         self.cash -= delta_units * exec_price + fee
         self.units += delta_units
 
         order = {
-            "date": date,
-            "side": side,
-            "units": round(delta_units, 4),
-            "exec_price": round(exec_price, 4),
-            "fee": round(fee, 4),
-            "target_weight": round(target_weight, 4),
-            "equity_after": round(self.mark_to_market(price), 2),
+            "date": date, "side": side, "units": round(delta_units, 4),
+            "exec_price": round(exec_price, 4), "fee": round(fee, 4),
+            "target_weight": round(target_weight, 4), "equity_after": round(self.mark_to_market(price), 2),
             "risk_note": risk_note,
         }
         self.orders.append(order)
@@ -342,7 +336,7 @@ class ExecutionAgent:
 
 
 # -----------------------------
-# 5. ValidationAgent（回测验证官）
+# 5. ValidationAgent
 # -----------------------------
 class ValidationAgent:
     def __init__(self, initial_capital: float, max_drawdown_limit: float):
@@ -354,19 +348,16 @@ class ValidationAgent:
     ) -> Tuple[Metrics, List[Dict], List[float], Dict[str, float]]:
         risk = RiskAgent(self.initial_capital, self.max_drawdown_limit)
         exec_agent = ExecutionAgent(self.initial_capital, cfg.commission_rate, cfg.slippage_rate)
-
         equity_curve: List[float] = []
         daily_returns: List[float] = []
         returns_by_date: Dict[str, float] = {}
-        prev_eq = self.initial_capital
-        prev_dir = 0.0
+        prev_eq, prev_dir = self.initial_capital, 0.0
 
         for t in range(start_idx, end_idx):
             bars_so_far = bars[:t]
             proposed_w, prev_dir = ResearchAgent.compute_target_weight(bars_so_far, cfg, prev_direction=prev_dir) if bars_so_far else (0.0, 0.0)
             cur_open = bars[t].open
-            cur_eq = exec_agent.mark_to_market(cur_open)
-            approved_w, note = risk.approve_weight(cur_eq, proposed_w)
+            approved_w, note = risk.approve_weight(exec_agent.mark_to_market(cur_open), proposed_w)
             exec_agent.rebalance_to_weight(bars[t].date, cur_open, approved_w, note)
 
             end_eq = exec_agent.mark_to_market(bars[t].close)
@@ -376,12 +367,9 @@ class ValidationAgent:
             returns_by_date[bars[t].date] = day_ret
             prev_eq = end_eq
 
-        metrics = self._compute_metrics(equity_curve, daily_returns, exec_agent.orders, risk.kill_switch)
-        return metrics, exec_agent.orders, equity_curve, returns_by_date
+        return self._compute_metrics(equity_curve, daily_returns, exec_agent.orders, risk.kill_switch), exec_agent.orders, equity_curve, returns_by_date
 
-    def _compute_metrics(
-        self, equity_curve: List[float], rets: List[float], orders: List[Dict], killed: bool
-    ) -> Metrics:
+    def _compute_metrics(self, equity_curve: List[float], rets: List[float], orders: List[Dict], killed: bool) -> Metrics:
         if not equity_curve:
             return Metrics(0, 0, 0, 0, 0, 0, 0, 0, 0, killed)
         total_ret = equity_curve[-1] / self.initial_capital - 1.0
@@ -393,7 +381,6 @@ class ValidationAgent:
         downside = [r for r in rets if r < 0]
         down_std = math.sqrt(sum(r ** 2 for r in downside) / max(1, len(downside))) if downside else 0.0
         sortino = (mean_r / down_std) * math.sqrt(252.0) if down_std > 1e-10 else 0.0
-
         peak, max_dd = self.initial_capital, 0.0
         for eq in equity_curve:
             if eq > peak:
@@ -401,22 +388,16 @@ class ValidationAgent:
             dd = (peak - eq) / peak if peak > 0 else 0.0
             if dd > max_dd:
                 max_dd = dd
-
         calmar = (ann_ret / max_dd) if max_dd > 1e-6 else 0.0
         active = [r for r in rets if abs(r) > 1e-9]
-        wins = [r for r in active if r > 0]
-        losses = [r for r in active if r < 0]
+        wins, losses = [r for r in active if r > 0], [r for r in active if r < 0]
         win_rate = len(wins) / len(active) if active else 0.0
         pf = sum(wins) / abs(sum(losses)) if losses and abs(sum(losses)) > 1e-12 else 0.0
-
-        return Metrics(
-            round(total_ret, 4), round(ann_ret, 4), round(sharpe, 3), round(sortino, 3),
-            round(calmar, 3), round(max_dd, 4), len(orders), round(win_rate, 4), round(pf, 3), killed,
-        )
+        return Metrics(round(total_ret, 4), round(ann_ret, 4), round(sharpe, 3), round(sortino, 3), round(calmar, 3), round(max_dd, 4), len(orders), round(win_rate, 4), round(pf, 3), killed)
 
 
 # -----------------------------
-# 6. AutoDeploymentAgent（完全托管自动替换引擎）
+# 6. AutoDeploymentAgent
 # -----------------------------
 class AutoDeploymentAgent:
     TIER_RANK = {"TIER_C_VETO": 0, "TIER_B_HALF": 1, "TIER_A_FULL": 2}
@@ -486,16 +467,14 @@ class AutoDeploymentAgent:
 
 
 # -----------------------------
-# 7. PortfolioOptimizerAgent（v4 组合级相关性降权 + 风险平价 + VRP 联动）
+# 7. PortfolioOptimizerAgent（v5 跨时区周频相关性 + 归一化后真实 VRP 现金缓冲）
 # -----------------------------
 class PortfolioOptimizerAgent:
-    """将单品种独立策略升级为机构级低相关性风险平价组合，核算组合统一净值与夏普。"""
-
     def __init__(
         self,
         portfolio_capital: float = 1000000.0,
-        corr_threshold: float = 0.55,
-        max_single_weight: float = 0.20,
+        corr_threshold: float = 0.50,
+        max_single_weight: float = 0.18,
         vrp_equity_scale_inverted: float = 0.75,
     ):
         self.portfolio_capital = portfolio_capital
@@ -506,95 +485,110 @@ class PortfolioOptimizerAgent:
     @staticmethod
     def _pearson(xs: List[float], ys: List[float]) -> float:
         n = len(xs)
-        if n < 20:
+        if n < 15:
             return 0.0
-        mx = sum(xs) / n
-        my = sum(ys) / n
+        mx, my = sum(xs) / n, sum(ys) / n
         cov = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
         vx = sum((x - mx) ** 2 for x in xs)
         vy = sum((y - my) ** 2 for y in ys)
         denom = math.sqrt(vx * vy)
         return (cov / denom) if denom > 1e-12 else 0.0
 
+    @staticmethod
+    def _to_weekly_returns(ret_map: Dict[str, float]) -> Dict[str, float]:
+        """按 ISO 周（YYYY-Www）复利合成周度收益，消除中美跨时区 1 日收盘错位！"""
+        weekly_comp: Dict[str, float] = {}
+        for d_str in sorted(ret_map.keys()):
+            try:
+                dt = datetime.strptime(d_str[:10], "%Y-%m-%d")
+                wk = f"{dt.isocalendar()[0]}-W{dt.isocalendar()[1]:02d}"
+            except ValueError:
+                continue
+            weekly_comp[wk] = (1.0 + weekly_comp.get(wk, 0.0)) * (1.0 + ret_map[d_str]) - 1.0
+        return weekly_comp
+
     def optimize_and_simulate(
         self,
         active_assets: List[Dict[str, object]],
         vrp_pct: Optional[float] = None,
     ) -> Dict[str, object]:
-        """
-        active_assets 每项需包含：
-          symbol, name, market, tier, allocation_ratio, returns_by_date (Dict[str, float])
-        """
         valid = [a for a in active_assets if float(a.get("allocation_ratio", 0.0)) > 0 and a.get("returns_by_date")]
         if not valid:
             return {"status": "NO_ACTIVE_ASSETS", "weights": {}, "high_corr_pairs": [], "portfolio_metrics": None}
 
-        # 1. 计算两两皮尔逊相关性（在重叠交易日上计算）
         syms = [str(a["symbol"]) for a in valid]
         ret_maps = {str(a["symbol"]): a["returns_by_date"] for a in valid}
-        corr_matrix: Dict[str, Dict[str, float]] = {s: {} for s in syms}
+        weekly_maps = {s: self._to_weekly_returns(ret_maps[s]) for s in syms}
+
+        # 1. 双频（日频 + 跨时区周频）相关性矩阵
+        eff_corr: Dict[str, Dict[str, float]] = {s: {} for s in syms}
         high_corr_pairs: List[Dict[str, object]] = []
 
         for i, s1 in enumerate(syms):
-            corr_matrix[s1][s1] = 1.0
+            eff_corr[s1][s1] = 1.0
             for j in range(i + 1, len(syms)):
                 s2 = syms[j]
-                common_dates = sorted(set(ret_maps[s1].keys()) & set(ret_maps[s2].keys()))
-                xs = [ret_maps[s1][d] for d in common_dates]
-                ys = [ret_maps[s2][d] for d in common_dates]
-                rho = round(self._pearson(xs, ys), 3)
-                corr_matrix[s1][s2] = rho
-                corr_matrix[s2][s1] = rho
-                if abs(rho) >= self.corr_threshold:
-                    high_corr_pairs.append({"pair": f"{s1} <-> {s2}", "corr": rho, "overlap_days": len(common_dates)})
+                c_days = sorted(set(ret_maps[s1].keys()) & set(ret_maps[s2].keys()))
+                rho_d = self._pearson([ret_maps[s1][d] for d in c_days], [ret_maps[s2][d] for d in c_days])
 
-        # 2. 风险平价（波动率倒数）+ 相关性聚类降权 + VRP 避险联动
-        vrp_inverted = (vrp_pct is not None) and (vrp_pct <= -2.0)
+                c_wks = sorted(set(weekly_maps[s1].keys()) & set(weekly_maps[s2].keys()))
+                rho_w = self._pearson([weekly_maps[s1][w] for w in c_wks], [weekly_maps[s2][w] for w in c_wks])
+
+                rho_eff = rho_w if abs(rho_w) >= abs(rho_d) else rho_d
+                rho_eff = round(rho_eff, 3)
+                eff_corr[s1][s2] = rho_eff
+                eff_corr[s2][s1] = rho_eff
+                if abs(rho_eff) >= self.corr_threshold:
+                    high_corr_pairs.append({
+                        "pair": f"{s1} <-> {s2}",
+                        "corr_effective": rho_eff,
+                        "corr_daily": round(rho_d, 3),
+                        "corr_weekly": round(rho_w, 3),
+                        "overlap_weeks": len(c_wks),
+                    })
+
+        # 2. 第一步：风险平价 + 双频相关性聚类降权 + 归一化（未施加 VRP 缩仓）
         raw_weights: Dict[str, float] = {}
         vol_map: Dict[str, float] = {}
-        corr_penalty_map: Dict[str, float] = {}
-
         for a in valid:
             s = str(a["symbol"])
             rets = list(ret_maps[s].values())
             mean_r = sum(rets) / len(rets)
-            ann_vol = math.sqrt(sum((r - mean_r) ** 2 for r in rets) / max(1, len(rets) - 1)) * math.sqrt(252.0)
-            ann_vol = max(ann_vol, 0.05)  # 防止极低波动导致权重爆炸
+            ann_vol = max(0.05, math.sqrt(sum((r - mean_r) ** 2 for r in rets) / max(1, len(rets) - 1)) * math.sqrt(252.0))
             vol_map[s] = round(ann_vol, 4)
 
-            # 相关性拥挤度惩罚：对每一个超出阈值的正相关同源资产施加稀释
-            excess_corr = sum(max(0.0, corr_matrix[s][other] - self.corr_threshold) for other in syms if other != s)
-            corr_penalty = 1.0 / (1.0 + 1.5 * excess_corr)
-            corr_penalty_map[s] = round(corr_penalty, 3)
+            excess_corr = sum(max(0.0, eff_corr[s][other] - self.corr_threshold) for other in syms if other != s)
+            corr_penalty = 1.0 / (1.0 + 1.8 * excess_corr)
+            raw_weights[s] = (float(a["allocation_ratio"]) * corr_penalty) / ann_vol
 
-            tier_alloc = float(a["allocation_ratio"])
-            vrp_mult = self.vrp_equity_scale_inverted if (vrp_inverted and a.get("market") == "US_EQUITY") else 1.0
-            raw_weights[s] = (tier_alloc * corr_penalty * vrp_mult) / ann_vol
-
-        # 归一化并施加单品种上限（20%），剩余资金留作现金缓冲
         total_raw = sum(raw_weights.values())
         weights: Dict[str, float] = {}
         if total_raw > 0:
             for s, rw in raw_weights.items():
-                w = rw / total_raw
-                # 若触发 VRP 倒挂，美股缩减部分保留为现金对冲缓冲，不强行再分配给高风险资产
-                weights[s] = round(min(self.max_single_weight, w), 4)
+                weights[s] = min(self.max_single_weight, rw / total_raw)
+
+        # 3. 第二步：在归一化之后施加 VRP 美股保护缩仓，释放的权重真实留作现金/Put 对冲缓冲！
+        vrp_inverted = (vrp_pct is not None) and (vrp_pct <= -2.0)
+        market_by_sym = {str(a["symbol"]): str(a.get("market", "")) for a in valid}
+        if vrp_inverted:
+            for s in list(weights.keys()):
+                if market_by_sym.get(s) == "US_EQUITY":
+                    weights[s] = round(weights[s] * self.vrp_equity_scale_inverted, 4)
+        else:
+            for s in list(weights.keys()):
+                weights[s] = round(weights[s], 4)
 
         total_invested = round(sum(weights.values()), 4)
         cash_buffer = round(max(0.0, 1.0 - total_invested), 4)
 
-        # 3. 在共同有效样本外区间合成统一组合净值曲线（取最近最多 500 个共同/并集交易日）
+        # 4. 合成统一组合净值曲线
         all_dates = sorted({d for m in ret_maps.values() for d in m.keys()})
-        # 仅从至少有 50% 活跃资产有数据的日期起算，避免早期单一品种失真
         min_active = max(1, int(len(valid) * 0.5))
         eval_dates = [d for d in all_dates if sum(1 for s in syms if d in ret_maps[s]) >= min_active]
 
-        eq = self.portfolio_capital
-        peak = eq
-        max_dd = 0.0
+        eq, peak, max_dd = self.portfolio_capital, self.portfolio_capital, 0.0
         port_rets: List[float] = []
         port_curve: List[Tuple[str, float]] = []
-
         for d in eval_dates:
             day_r = sum(weights[s] * ret_maps[s].get(d, 0.0) for s in syms)
             eq *= (1.0 + day_r)
@@ -626,14 +620,13 @@ class PortfolioOptimizerAgent:
             "cash_buffer_weight": cash_buffer,
             "vrp_hedge_triggered": vrp_inverted,
             "vrp_note": (
-                f"VRP={vrp_pct:+.2f}% 处于倒挂避险区，美股风险预算自动缩减至 {self.vrp_equity_scale_inverted:.0%}"
+                f"VRP={vrp_pct:+.2f}% 倒挂避险区：美股仓位已实打实缩至 {self.vrp_equity_scale_inverted:.0%}，保留 {cash_buffer:.1%} 真实对冲现金垫"
                 if vrp_inverted
-                else "VRP 正常，美股按标准风险平价配仓"
+                else f"VRP 正常，保留 {cash_buffer:.1%} 现金缓冲"
             ),
             "weights": weights,
             "ann_vols": vol_map,
-            "corr_penalties": corr_penalty_map,
-            "high_corr_pairs": sorted(high_corr_pairs, key=lambda x: abs(float(x["corr"])), reverse=True),
+            "high_corr_pairs": sorted(high_corr_pairs, key=lambda x: abs(float(x["corr_effective"])), reverse=True),
             "portfolio_metrics": {
                 "total_return": round(total_ret, 4),
                 "annualized_return": round(ann_ret, 4),
@@ -648,7 +641,7 @@ class PortfolioOptimizerAgent:
 
 
 # -----------------------------
-# 8. CIOAgent（v4 首席投资官）
+# 8. CIOAgent
 # -----------------------------
 class CIOAgent:
     def __init__(self, initial_capital: float = 100000.0, max_drawdown_limit: float = 0.20):
@@ -667,34 +660,26 @@ class CIOAgent:
         split_idx = int(len(bars) * 0.6)
         candidates = self.research_agent.propose_candidates()
 
-        results = []
-        best_tier_a = None
-        best_tier_b = None
-        returns_lookup: Dict[str, Dict[str, float]] = {}
+        results, returns_lookup = [], {}
+        best_tier_a, best_tier_b = None, None
 
         for cfg in candidates:
-            is_metrics, _, _, _ = self.validation_agent.run_backtest(bars, cfg, cfg.slow_window + 2, split_idx)
+            is_start = min(cfg.slow_window + 2, split_idx - 10)
+            is_metrics, _, _, _ = self.validation_agent.run_backtest(bars, cfg, max(1, is_start), split_idx)
             oos_metrics, oos_orders, oos_curve, oos_rets_by_date = self.validation_agent.run_backtest(bars, cfg, split_idx, len(bars))
             verdict = RiskAgent.evaluate_tier(oos_metrics, self.max_drawdown_limit)
             score = self._score_candidate(oos_metrics)
             returns_lookup[cfg.name] = oos_rets_by_date
 
             record = {
-                "strategy": cfg.name,
-                "family": cfg.family,
-                "params": asdict(cfg),
-                "in_sample": asdict(is_metrics),
-                "out_of_sample": asdict(oos_metrics),
-                "tier": verdict.tier,
-                "tier_label": verdict.label_cn,
-                "allocation_ratio": verdict.allocation_ratio,
-                "tier_reason": verdict.reason,
-                "score": score,
-                "oos_final_equity": round(oos_curve[-1], 2) if oos_curve else self.initial_capital,
+                "strategy": cfg.name, "family": cfg.family, "params": asdict(cfg),
+                "in_sample": asdict(is_metrics), "out_of_sample": asdict(oos_metrics),
+                "tier": verdict.tier, "tier_label": verdict.label_cn,
+                "allocation_ratio": verdict.allocation_ratio, "tier_reason": verdict.reason,
+                "score": score, "oos_final_equity": round(oos_curve[-1], 2) if oos_curve else self.initial_capital,
                 "recent_orders": oos_orders[-5:],
             }
             results.append(record)
-
             if verdict.tier == "TIER_A_FULL" and (best_tier_a is None or score > best_tier_a["score"]):
                 best_tier_a = record
             elif verdict.tier == "TIER_B_HALF" and (best_tier_b is None or score > best_tier_b["score"]):
@@ -704,7 +689,7 @@ class CIOAgent:
         selected_rets = returns_lookup.get(selected["strategy"], {}) if selected else {}
 
         report = {
-            "engine_version": "v4.0_portfolio_risk_parity",
+            "engine_version": "v5.0_global_macro_portfolio",
             "generated_at": datetime.now().isoformat(timespec="seconds"),
             "data_source": csv_path if csv_path else "builtin_regime_simulation",
             "total_bars": len(bars),
@@ -729,19 +714,15 @@ class CIOAgent:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="全自动 AI 量化交易工作组 v4（四策略族 + 组合级风险平价）")
+    parser = argparse.ArgumentParser(description="全自动 AI 量化交易工作组 v5（五大策略族 + 跨时区周频组合优化）")
     parser.add_argument("--csv", type=str, default=None)
     parser.add_argument("--capital", type=float, default=100000.0)
     parser.add_argument("--max-dd", type=float, default=0.20)
-    parser.add_argument("--out", type=str, default="paper_trading_audit_v4.json")
+    parser.add_argument("--out", type=str, default="paper_trading_audit_v5.json")
     args = parser.parse_args()
-
     cio = CIOAgent(initial_capital=args.capital, max_drawdown_limit=args.max_dd)
     report, _ = cio.run_pipeline(csv_path=args.csv, output_json=args.out)
-    print(f"=== v4 单品种验证: {report['data_source']} | {report['selected_tier_label']} | {report['selected_strategy']} ===")
-    for c in report["candidates"]:
-        oos = c["out_of_sample"]
-        print(f"- {c['strategy']:<26} | {c['tier']:<11} | ret={oos['total_return']:+.2%} | sharpe={oos['sharpe']:+.2f} | dd={oos['max_drawdown']:.2%}")
+    print(f"=== v5 验证: {report['data_source']} | {report['selected_tier_label']} | {report['selected_strategy']} ===")
 
 
 if __name__ == "__main__":
