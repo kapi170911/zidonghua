@@ -1,4 +1,4 @@
-name: Global Multi-Market AI Quant v3
+name: Global Multi-Market AI Quant v4
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  paper-trade-v3:
+  paper-trade-v4:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -25,12 +25,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install akshare yfinance matplotlib
 
-      - name: Run Global Multi-Market AI Quant v3 Loop
+      - name: Run Global Multi-Market AI Quant v4 Portfolio Loop
         env:
           ENABLE_GLOBAL_EXPANSION: "1"
           WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
-        run: python run_global_quant_v3.py
+        run: python run_global_quant_v4.py
 
       - name: Upload latest report summary
         if: always()
@@ -39,13 +39,13 @@ jobs:
             cat reports/latest_summary.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Commit updated data, roster, charts, and reports
+      - name: Commit updated data, roster, portfolio audit, charts, and reports
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/ reports/
           if ! git diff --cached --quiet; then
-            git commit -m "chore(v3): daily global quant report, roster & chart"
+            git commit -m "chore(v4): daily portfolio risk-parity report & chart"
             git push
           else
             echo "No changes to commit."
