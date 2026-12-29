@@ -1,4 +1,4 @@
-name: Global Multi-Market AI Quant v3 (Auto Paper Loop)
+name: Global Multi-Market AI Quant v3
 
 on:
   schedule:
@@ -32,14 +32,14 @@ jobs:
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
         run: python run_global_quant_v3.py
 
-      - name: Upload latest report summary to workflow page
+      - name: Upload latest report summary
         if: always()
         run: |
           if [ -f reports/latest_summary.md ]; then
             cat reports/latest_summary.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Commit updated data, roster, charts, and audit reports
+      - name: Commit updated data, roster, charts, and reports
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -50,113 +50,3 @@ jobs:
           else
             echo "No changes to commit."
           fi
-
-      - name: Check Gmail Secrets availability
-        id: mail_check
-        env:
-          GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-        run: |
-          if [ -n "$GMAIL_USER" ] && [ -n "$GMAIL_APP_PASSWORD" ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "Skipped Gmail step (handled by daily Google Drive report)."
-          fi
-
-      - name: Send daily chart report to Gmail
-        if: steps.mail_check.outputs.ready == 'true'
-        uses: dawidd6/action-send-mail@v3
-        with:
-          server_address: smtp.gmail.com
-          server_port: 465
-          secure: true
-          username: ${{ secrets.GMAIL_USER }}
-          password: ${{ secrets.GMAIL_APP_PASSWORD }}
-          subject: "[AI Quant v3] Daily Global Report & Chart"
-          to: ${{ secrets.GMAIL_USER }}
-          from: "AI Quant Bot <${{ secrets.GMAIL_USER }}>"
-          body: file://reports/latest_summary.md
-          attachments: reports/daily_chart.pngpaper_trade.yml
-100%
-name: Global Multi-Market AI Quant v3 (Auto Paper Loop)
-
-on:
-  schedule:
-    # 每周一至周五 UTC 09:00（北京时间 17:00，国内期货收盘后自动跑批；同步覆盖外盘最新日线）
-    - cron: '0 9 * * 1-5'
-  workflow_dispatch: # 支持网页或手机 GitHub App 一键手动触发
-
-permissions:
-  contents: write
-
-jobs:
-  paper-trade-v3:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install akshare yfinance matplotlib
-
-      - name: Run Global Multi-Market AI Quant v3 Loop
-        env:
-          ENABLE_GLOBAL_EXPANSION: "1"
-          WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
-          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
-        run: python run_global_quant_v3.py
-
-      - name: Upload latest report summary to workflow page
-        if: always()
-        run: |
-          if [ -f reports/latest_summary.md ]; then
-            cat reports/latest_summary.md >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-      - name: Commit updated data, roster, charts, and audit reports
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ reports/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(v3): daily global quant report, roster & chart"
-            git push
-          else
-            echo "No changes to commit."
-          fi
-
-      - name: Check Gmail Secrets availability
-        id: mail_check
-        env:
-          GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-        run: |
-          if [ -n "$GMAIL_USER" ] && [ -n "$GMAIL_APP_PASSWORD" ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "未配置 GMAIL_USER / GMAIL_APP_PASSWORD，跳过 GitHub 发信（已由 Gemini 每日定时任务读取谷歌云盘并发送邮件）。"
-          fi
-
-      - name: Send daily chart report to Gmail
-        if: steps.mail_check.outputs.ready == 'true'
-        uses: dawidd6/action-send-mail@v3
-        with:
-          server_address: smtp.gmail.com
-          server_port: 465
-          secure: true
-          username: ${{ secrets.GMAIL_USER }}
-          password: ${{ secrets.GMAIL_APP_PASSWORD }}
-          subject: "[AI量化工作组 v3] 全球多市场每日战报与对比图"
-          to: ${{ secrets.GMAIL_USER }}
-          from: "AI Quant Bot <${{ secrets.GMAIL_USER }}>"
-          body: file://reports/latest_summary.md
-          attachments: reports/daily_chart.png
