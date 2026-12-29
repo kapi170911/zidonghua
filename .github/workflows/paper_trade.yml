@@ -1,4 +1,4 @@
-name: Global Multi-Market AI Quant v5
+name: Global Multi-Market AI Quant v6
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  paper-trade-v5:
+  paper-trade-v6:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -25,11 +25,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install pandas numpy akshare yfinance matplotlib requests
 
-      - name: Run Global AI Quant Workgroup v5
+      - name: Run Global AI Quant Workgroup v6
         env:
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
-        run: python run_global_quant_v5.py
+        run: python run_global_quant_v6.py
 
       - name: Publish Step Summary
         run: |
@@ -45,6 +45,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Auto update AI quant v5 paper trading report"
+            git commit -m "Auto update AI quant v6 paper trading report"
             git push
           fi
