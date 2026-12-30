@@ -1,87 +1,83 @@
 {
   "status": "PORTFOLIO_ACTIVE",
-  "eval_period": "2024-12-27 -> 2026-12-29",
-  "eval_days": 519,
+  "eval_period": "2024-12-30 -> 2026-12-30",
+  "eval_days": 504,
   "portfolio_capital": 1000000.0,
-  "total_invested_weight": 0.9475,
-  "cash_buffer_weight": 0.0525,
+  "total_invested_weight": 0.9447,
+  "cash_buffer_weight": 0.0553,
   "defensive_bond_fx_weight": 0.18,
   "defensive_capped": true,
   "vrp_hedge_triggered": true,
-  "vrp_note": "VRP=-4.96% 倒挂避险区：美股仓位已实打实缩至 75%，保留 5.2% 真实对冲现金垫",
+  "vrp_note": "VRP=-4.88% 倒挂避险区：美股仓位已实打实缩至 75%，保留 5.5% 真实对冲现金垫",
   "weights": {
-    "SC0": 0.09,
-    "AU0": 0.1015,
-    "CU0": 0.0636,
-    "V0": 0.0528,
-    "P0": 0.0584,
-    "SPY": 0.0417,
-    "QQQ": 0.0172,
-    "NVDA": 0.0988,
-    "GC=F": 0.1099,
-    "CL=F": 0.0799,
-    "TLT": 0.1179,
-    "UUP": 0.0621,
-    "BTC-USD": 0.0537
+    "SC0": 0.1103,
+    "AU0": 0.1229,
+    "V0": 0.0641,
+    "P0": 0.0709,
+    "SPY": 0.0246,
+    "QQQ": 0.0217,
+    "NVDA": 0.1199,
+    "GC=F": 0.1326,
+    "CL=F": 0.0977,
+    "TLT": 0.1178,
+    "UUP": 0.0622
   },
   "ann_vols": {
-    "SC0": 0.1468,
+    "SC0": 0.1467,
     "AU0": 0.1301,
-    "CU0": 0.0928,
     "V0": 0.1223,
     "P0": 0.105,
-    "SPY": 0.1503,
-    "QQQ": 0.1568,
+    "SPY": 0.1501,
+    "QQQ": 0.1564,
     "NVDA": 0.1206,
     "GC=F": 0.1783,
-    "CL=F": 0.2129,
+    "CL=F": 0.2127,
     "TLT": 0.0805,
-    "UUP": 0.0698,
-    "BTC-USD": 0.1028
+    "UUP": 0.0698
   },
   "high_corr_pairs": [
     {
       "pair": "SPY <-> QQQ",
       "corr_effective": 0.827,
-      "corr_daily": 0.803,
+      "corr_daily": 0.809,
       "corr_weekly": 0.827,
-      "overlap_weeks": 106
+      "overlap_weeks": 105
     },
     {
       "pair": "AU0 <-> GC=F",
-      "corr_effective": 0.59,
+      "corr_effective": 0.594,
       "corr_daily": 0.381,
-      "corr_weekly": 0.59,
-      "overlap_weeks": 105
+      "corr_weekly": 0.594,
+      "overlap_weeks": 104
     }
   ],
   "portfolio_metrics": {
-    "total_return": 0.2722,
-    "annualized_return": 0.124,
-    "annualized_vol": 0.0427,
-    "sharpe": 2.759,
-    "sortino": 2.669,
-    "calmar": 4.579,
-    "max_drawdown": 0.0271,
-    "final_equity": 1272160.38
+    "total_return": 0.3156,
+    "annualized_return": 0.147,
+    "annualized_vol": 0.0484,
+    "sharpe": 2.858,
+    "sortino": 2.77,
+    "calmar": 4.874,
+    "max_drawdown": 0.0302,
+    "final_equity": 1315573.03
   },
   "vol_target_info": {
     "target_vol_pct": 12.0,
     "max_leverage_cap": 3.0,
-    "avg_leverage": 2.64,
+    "avg_leverage": 2.48,
     "current_leverage": 3.0,
     "max_leverage_used": 3.0,
     "financing_rate_pct": 2.0,
     "killed_by_risk": false
   },
   "vol_target_metrics": {
-    "total_return": 0.7277,
-    "annualized_return": 0.3041,
-    "annualized_vol": 0.1102,
-    "sharpe": 2.465,
-    "sortino": 2.398,
-    "calmar": 4.399,
-    "max_drawdown": 0.0691,
-    "final_equity": 1727695.4
+    "total_return": 0.8174,
+    "annualized_return": 0.3481,
+    "annualized_vol": 0.1171,
+    "sharpe": 2.611,
+    "sortino": 2.543,
+    "calmar": 5.025,
+    "max_drawdown": 0.0693,
+    "final_equity": 1817391.39
   }
 }

@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "active": {
     "SC0": {
       "strategy": "VolTarget_Trend_15_45",
       "tier": "TIER_A_FULL",
       "allocation_ratio": 1.0,
-      "score": 0.4014,
+      "score": 0.4234,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-29"
+      "last_checked": "2026-12-30"
     },
     "AU0": {
       "strategy": "VolTarget_Trend_20_60",
       "tier": "TIER_A_FULL",
       "allocation_ratio": 1.0,
-      "score": 0.7795,
+      "score": 0.7877,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-29"
+      "last_checked": "2026-12-30"
     },
     "CU0": {
       "strategy": "Efficiency_DualMom_20_60",
@@ -31,7 +31,7 @@
       "allocation_ratio": 0.5,
       "score": 0.2895,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-29"
+      "last_checked": "2026-12-30"
     },
     "P0": {
       "strategy": "Donchian_Breakout_20_10",
@@ -39,23 +39,23 @@
       "allocation_ratio": 0.5,
       "score": 0.1767,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-29"
+      "last_checked": "2026-12-30"
     },
     "SPY": {
       "strategy": "VolTarget_Trend_10_30",
-      "tier": "TIER_A_FULL",
-      "allocation_ratio": 1.0,
-      "score": 0.5768,
+      "tier": "TIER_B_HALF",
+      "allocation_ratio": 0.5,
+      "score": 0.5043,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-29"
+      "last_checked": "2026-12-30"
     },
     "QQQ": {
       "strategy": "VolTarget_Trend_10_30",
       "tier": "TIER_B_HALF",
       "allocation_ratio": 0.5,
-      "score": 0.1286,
+      "score": 0.2081,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-29"
+      "last_checked": "2026-12-30"
     },
     "NVDA": {
       "strategy": "MeanRev_ZScore_20",
@@ -63,23 +63,23 @@
       "allocation_ratio": 1.0,
       "score": 0.9544,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-29"
+      "last_checked": "2026-12-30"
     },
     "GC=F": {
       "strategy": "TSMOM_Macro_120",
       "tier": "TIER_A_FULL",
       "allocation_ratio": 1.0,
-      "score": 3.0538,
+      "score": 3.0946,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-29"
+      "last_checked": "2026-12-30"
     },
     "CL=F": {
       "strategy": "VolTarget_Trend_15_45",
       "tier": "TIER_A_FULL",
       "allocation_ratio": 1.0,
-      "score": 1.4641,
+      "score": 1.4886,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-29"
+      "last_checked": "2026-12-30"
     },
     "TLT": {
       "strategy": "MeanRev_ZScore_20",
@@ -87,23 +87,15 @@
       "allocation_ratio": 1.0,
       "score": 0.7087,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-29"
+      "last_checked": "2026-12-30"
     },
     "UUP": {
       "strategy": "VolTarget_Trend_10_30",
       "tier": "TIER_B_HALF",
       "allocation_ratio": 0.5,
-      "score": 0.4166,
+      "score": 0.4254,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-29"
-    },
-    "BTC-USD": {
-      "strategy": "MeanRev_ZScore_15",
-      "tier": "TIER_B_HALF",
-      "allocation_ratio": 0.5,
-      "score": 0.2296,
-      "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-29"
+      "last_checked": "2026-12-30"
     }
   },
   "changelog": [
@@ -196,6 +188,18 @@
       "symbol": "BTC-USD",
       "action": "AUTO_DEPLOYED",
       "note": "首次达标，自动上线 MeanRev_ZScore_15（TIER_B_HALF，仓位系数 50%）"
+    },
+    {
+      "date": "2026-12-30",
+      "symbol": "SPY",
+      "action": "TIER_ADJUSTED",
+      "note": "级别调整 TIER_A_FULL->TIER_B_HALF"
+    },
+    {
+      "date": "2026-12-30",
+      "symbol": "BTC-USD",
+      "action": "EVICTED_TO_CASH",
+      "note": "原在役策略 MeanRev_ZScore_15 跌破门槛，已自动清仓下线"
     }
   ]
 }
