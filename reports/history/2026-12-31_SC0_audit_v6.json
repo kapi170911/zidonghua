@@ -1,0 +1,1219 @@
+{
+  "engine_version": "v6.0_vol_target_alpha_portfolio",
+  "generated_at": "2026-12-31T15:38:31",
+  "data_source": "data/SC0.csv",
+  "total_bars": 2129,
+  "in_sample_period": "2018-03-26 -> 2023-06-29",
+  "out_of_sample_period": "2023-06-30 -> 2026-12-31",
+  "initial_capital": 100000.0,
+  "max_drawdown_limit": 0.2,
+  "kill_switch_loss_amount": 20000.0,
+  "selected_strategy": "VolTarget_Trend_15_45",
+  "selected_tier": "TIER_A_FULL",
+  "selected_tier_label": "Tier A 正式满仓",
+  "allocation_ratio": 1.0,
+  "selected_score": 0.3754,
+  "overall_status": "TIER_A_FULL",
+  "candidates": [
+    {
+      "strategy": "VolTarget_Trend_10_30",
+      "family": "vol_trend",
+      "params": {
+        "name": "VolTarget_Trend_10_30",
+        "family": "vol_trend",
+        "fast_window": 10,
+        "slow_window": 30,
+        "vol_window": 20,
+        "target_vol_annual": 0.2,
+        "er_threshold": 0.25,
+        "z_entry": 1.6,
+        "z_exit": 0.25,
+        "z_stop": 3.2,
+        "commission_rate": 0.0004,
+        "slippage_rate": 0.0005
+      },
+      "in_sample": {
+        "total_return": 0.1987,
+        "annualized_return": 0.0374,
+        "sharpe": 0.37,
+        "sortino": 0.262,
+        "calmar": 0.206,
+        "max_drawdown": 0.1809,
+        "num_trades": 129,
+        "win_rate": 0.532,
+        "profit_factor": 1.106,
+        "killed_by_risk": true
+      },
+      "out_of_sample": {
+        "total_return": 0.3016,
+        "annualized_return": 0.0811,
+        "sharpe": 0.689,
+        "sortino": 0.464,
+        "calmar": 0.412,
+        "max_drawdown": 0.197,
+        "num_trades": 78,
+        "win_rate": 0.5361,
+        "profit_factor": 1.197,
+        "killed_by_risk": true
+      },
+      "tier": "TIER_C_VETO",
+      "tier_label": "淘汰(熔断)",
+      "allocation_ratio": 0.0,
+      "tier_reason": "触发 20% 硬回撤熔断",
+      "score": 0.398,
+      "oos_final_equity": 130157.22,
+      "recent_orders": [
+        {
+          "date": "2025-02-19",
+          "side": "SELL",
+          "units": -62.965,
+          "exec_price": 559.62,
+          "fee": 14.0946,
+          "target_weight": -0.1354,
+          "equity_after": 137339.82,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2025-03-14",
+          "side": "SELL",
+          "units": -29.9963,
+          "exec_price": 517.9409,
+          "fee": 6.2145,
+          "target_weight": -0.2361,
+          "equity_after": 138710.65,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2025-04-02",
+          "side": "BUY",
+          "units": 124.3659,
+          "exec_price": 555.6777,
+          "fee": 27.643,
+          "target_weight": 0.2491,
+          "equity_after": 136297.23,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2025-04-08",
+          "side": "SELL",
+          "units": -15.8237,
+          "exec_price": 486.4567,
+          "fee": 3.079,
+          "target_weight": 0.167,
+          "equity_after": 132088.57,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2025-04-10",
+          "side": "SELL",
+          "units": -45.3369,
+          "exec_price": 444.2778,
+          "fee": 8.0569,
+          "target_weight": 0.0,
+          "equity_after": 130157.22,
+          "risk_note": "KILL_SWITCH_TRIGGERED (dd=20.39% >= 20.00%)"
+        }
+      ]
+    },
+    {
+      "strategy": "VolTarget_Trend_15_45",
+      "family": "vol_trend",
+      "params": {
+        "name": "VolTarget_Trend_15_45",
+        "family": "vol_trend",
+        "fast_window": 15,
+        "slow_window": 45,
+        "vol_window": 20,
+        "target_vol_annual": 0.2,
+        "er_threshold": 0.25,
+        "z_entry": 1.6,
+        "z_exit": 0.25,
+        "z_stop": 3.2,
+        "commission_rate": 0.0004,
+        "slippage_rate": 0.0005
+      },
+      "in_sample": {
+        "total_return": 0.2042,
+        "annualized_return": 0.0388,
+        "sharpe": 0.359,
+        "sortino": 0.342,
+        "calmar": 0.183,
+        "max_drawdown": 0.2119,
+        "num_trades": 147,
+        "win_rate": 0.5226,
+        "profit_factor": 1.077,
+        "killed_by_risk": true
+      },
+      "out_of_sample": {
+        "total_return": 0.3015,
+        "annualized_return": 0.0811,
+        "sharpe": 0.605,
+        "sortino": 0.578,
+        "calmar": 0.468,
+        "max_drawdown": 0.1733,
+        "num_trades": 115,
+        "win_rate": 0.5189,
+        "profit_factor": 1.128,
+        "killed_by_risk": false
+      },
+      "tier": "TIER_A_FULL",
+      "tier_label": "Tier A 正式满仓",
+      "allocation_ratio": 1.0,
+      "tier_reason": "夏普 0.60>=0.60 且回撤 17.33%<=18%",
+      "score": 0.3754,
+      "oos_final_equity": 130152.91,
+      "recent_orders": [
+        {
+          "date": "2026-12-14",
+          "side": "SELL",
+          "units": -80.091,
+          "exec_price": 547.726,
+          "fee": 17.5472,
+          "target_weight": -0.5223,
+          "equity_after": 136104.17,
+          "risk_note": "APPROVED"
+        },
+        {
+          "date": "2026-12-16",
+          "side": "SELL",
+          "units": -27.9169,
+          "exec_price": 539.73,
+          "fee": 6.027,
+          "target_weight": -0.6209,
+          "equity_after": 137128.7,
+          "risk_note": "APPROVED"
+        },
+        {
+          "date": "2026-12-18",
+          "side": "BUY",
+          "units": 104.857,
+          "exec_price": 584.292,
+          "fee": 24.5068,
+          "target_weight": -0.2369,
+          "equity_after": 130135.7,
+          "risk_note": "RISK_REDUCED_50PCT"
+        },
+        {
+          "date": "2026-12-23",
+          "side": "BUY",
+          "units": 26.6025,
+          "exec_price": 598.299,
+          "fee": 6.3665,
+          "target_weight": -0.1212,
+          "equity_after": 129381.87,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-12-24",
+          "side": "SELL",
+          "units": -28.1787,
+          "exec_price": 577.9109,
+          "fee": 6.5139,
+          "target_weight": -0.2421,
+          "equity_after": 129886.36,
+          "risk_note": "RISK_REDUCED_50PCT"
+        }
+      ]
+    },
+    {
+      "strategy": "VolTarget_Trend_20_60",
+      "family": "vol_trend",
+      "params": {
+        "name": "VolTarget_Trend_20_60",
+        "family": "vol_trend",
+        "fast_window": 20,
+        "slow_window": 60,
+        "vol_window": 20,
+        "target_vol_annual": 0.2,
+        "er_threshold": 0.25,
+        "z_entry": 1.6,
+        "z_exit": 0.25,
+        "z_stop": 3.2,
+        "commission_rate": 0.0004,
+        "slippage_rate": 0.0005
+      },
+      "in_sample": {
+        "total_return": 0.0525,
+        "annualized_return": 0.0107,
+        "sharpe": 0.15,
+        "sortino": 0.135,
+        "calmar": 0.052,
+        "max_drawdown": 0.2067,
+        "num_trades": 118,
+        "win_rate": 0.5217,
+        "profit_factor": 1.033,
+        "killed_by_risk": true
+      },
+      "out_of_sample": {
+        "total_return": 0.2035,
+        "annualized_return": 0.0563,
+        "sharpe": 0.502,
+        "sortino": 0.388,
+        "calmar": 0.287,
+        "max_drawdown": 0.1964,
+        "num_trades": 79,
+        "win_rate": 0.4961,
+        "profit_factor": 1.133,
+        "killed_by_risk": true
+      },
+      "tier": "TIER_C_VETO",
+      "tier_label": "淘汰(熔断)",
+      "allocation_ratio": 0.0,
+      "tier_reason": "触发 20% 硬回撤熔断",
+      "score": 0.1809,
+      "oos_final_equity": 120348.75,
+      "recent_orders": [
+        {
+          "date": "2025-05-14",
+          "side": "SELL",
+          "units": -17.0949,
+          "exec_price": 474.8625,
+          "fee": 3.2471,
+          "target_weight": -0.1733,
+          "equity_after": 126290.66,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2025-06-16",
+          "side": "BUY",
+          "units": 16.2399,
+          "exec_price": 530.6652,
+          "fee": 3.4472,
+          "target_weight": -0.1279,
+          "equity_after": 123735.29,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2025-06-24",
+          "side": "BUY",
+          "units": 56.5867,
+          "exec_price": 567.1834,
+          "fee": 12.838,
+          "target_weight": 0.1237,
+          "equity_after": 122617.65,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2025-07-23",
+          "side": "BUY",
+          "units": 33.3146,
+          "exec_price": 503.4516,
+          "fee": 6.7089,
+          "target_weight": 0.25,
+          "equity_after": 120898.1,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2025-08-11",
+          "side": "SELL",
+          "units": -60.0721,
+          "exec_price": 494.2528,
+          "fee": 11.8763,
+          "target_weight": 0.0,
+          "equity_after": 120348.75,
+          "risk_note": "KILL_SWITCH_TRIGGERED (dd=20.16% >= 20.00%)"
+        }
+      ]
+    },
+    {
+      "strategy": "Donchian_Breakout_20_10",
+      "family": "donchian",
+      "params": {
+        "name": "Donchian_Breakout_20_10",
+        "family": "donchian",
+        "fast_window": 10,
+        "slow_window": 20,
+        "vol_window": 20,
+        "target_vol_annual": 0.18,
+        "er_threshold": 0.25,
+        "z_entry": 1.6,
+        "z_exit": 0.25,
+        "z_stop": 3.2,
+        "commission_rate": 0.0004,
+        "slippage_rate": 0.0005
+      },
+      "in_sample": {
+        "total_return": 0.3326,
+        "annualized_return": 0.0593,
+        "sharpe": 0.522,
+        "sortino": 0.471,
+        "calmar": 0.335,
+        "max_drawdown": 0.1773,
+        "num_trades": 183,
+        "win_rate": 0.5017,
+        "profit_factor": 1.129,
+        "killed_by_risk": false
+      },
+      "out_of_sample": {
+        "total_return": 0.2223,
+        "annualized_return": 0.0612,
+        "sharpe": 0.49,
+        "sortino": 0.429,
+        "calmar": 0.346,
+        "max_drawdown": 0.1766,
+        "num_trades": 125,
+        "win_rate": 0.5105,
+        "profit_factor": 1.112,
+        "killed_by_risk": false
+      },
+      "tier": "TIER_B_HALF",
+      "tier_label": "Tier B 半仓观察",
+      "allocation_ratio": 0.5,
+      "tier_reason": "夏普 0.49>=0.30 且回撤 17.66%<=19.5%",
+      "score": 0.2233,
+      "oos_final_equity": 122226.11,
+      "recent_orders": [
+        {
+          "date": "2026-11-26",
+          "side": "BUY",
+          "units": 38.756,
+          "exec_price": 585.2925,
+          "fee": 9.0734,
+          "target_weight": -0.1703,
+          "equity_after": 125053.17,
+          "risk_note": "RISK_REDUCED_50PCT"
+        },
+        {
+          "date": "2026-12-09",
+          "side": "SELL",
+          "units": -11.9162,
+          "exec_price": 579.9099,
+          "fee": 2.7641,
+          "target_weight": -0.2239,
+          "equity_after": 125221.72,
+          "risk_note": "RISK_REDUCED_50PCT"
+        },
+        {
+          "date": "2026-12-14",
+          "side": "SELL",
+          "units": -60.4252,
+          "exec_price": 547.726,
+          "fee": 13.2386,
+          "target_weight": -0.4701,
+          "equity_after": 126748.04,
+          "risk_note": "APPROVED"
+        },
+        {
+          "date": "2026-12-16",
+          "side": "SELL",
+          "units": -23.3039,
+          "exec_price": 539.73,
+          "fee": 5.0311,
+          "target_weight": -0.5588,
+          "equity_after": 127606.73,
+          "risk_note": "APPROVED"
+        },
+        {
+          "date": "2026-12-18",
+          "side": "BUY",
+          "units": 87.5812,
+          "exec_price": 584.292,
+          "fee": 20.4692,
+          "target_weight": -0.2133,
+          "equity_after": 121750.24,
+          "risk_note": "RISK_REDUCED_50PCT"
+        }
+      ]
+    },
+    {
+      "strategy": "Donchian_Breakout_40_20",
+      "family": "donchian",
+      "params": {
+        "name": "Donchian_Breakout_40_20",
+        "family": "donchian",
+        "fast_window": 20,
+        "slow_window": 40,
+        "vol_window": 20,
+        "target_vol_annual": 0.18,
+        "er_threshold": 0.25,
+        "z_entry": 1.6,
+        "z_exit": 0.25,
+        "z_stop": 3.2,
+        "commission_rate": 0.0004,
+        "slippage_rate": 0.0005
+      },
+      "in_sample": {
+        "total_return": 0.2958,
+        "annualized_return": 0.0543,
+        "sharpe": 0.443,
+        "sortino": 0.378,
+        "calmar": 0.298,
+        "max_drawdown": 0.1822,
+        "num_trades": 175,
+        "win_rate": 0.5195,
+        "profit_factor": 1.102,
+        "killed_by_risk": false
+      },
+      "out_of_sample": {
+        "total_return": 0.1281,
+        "annualized_return": 0.0363,
+        "sharpe": 0.39,
+        "sortino": 0.339,
+        "calmar": 0.199,
+        "max_drawdown": 0.1819,
+        "num_trades": 86,
+        "win_rate": 0.5081,
+        "profit_factor": 1.095,
+        "killed_by_risk": false
+      },
+      "tier": "TIER_B_HALF",
+      "tier_label": "Tier B 半仓观察",
+      "allocation_ratio": 0.5,
+      "tier_reason": "夏普 0.39>=0.30 且回撤 18.19%<=19.5%",
+      "score": 0.076,
+      "oos_final_equity": 112805.03,
+      "recent_orders": [
+        {
+          "date": "2026-09-11",
+          "side": "BUY",
+          "units": 10.9031,
+          "exec_price": 815.4075,
+          "fee": 3.5562,
+          "target_weight": 0.1903,
+          "equity_after": 114612.68,
+          "risk_note": "RISK_REDUCED_50PCT"
+        },
+        {
+          "date": "2026-09-16",
+          "side": "SELL",
+          "units": -8.2412,
+          "exec_price": 818.6905,
+          "fee": 2.6988,
+          "target_weight": 0.1323,
+          "equity_after": 114716.36,
+          "risk_note": "RISK_REDUCED_50PCT"
+        },
+        {
+          "date": "2026-09-18",
+          "side": "SELL",
+          "units": -9.3719,
+          "exec_price": 769.615,
+          "fee": 2.8851,
+          "target_weight": 0.0619,
+          "equity_after": 113800.23,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-11-02",
+          "side": "BUY",
+          "units": 9.4834,
+          "exec_price": 751.2754,
+          "fee": 2.8499,
+          "target_weight": 0.1232,
+          "equity_after": 113618.97,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-11-06",
+          "side": "SELL",
+          "units": -37.7488,
+          "exec_price": 639.68,
+          "fee": 9.6589,
+          "target_weight": -0.1096,
+          "equity_after": 111530.32,
+          "risk_note": "RISK_REDUCED_75PCT"
+        }
+      ]
+    },
+    {
+      "strategy": "Efficiency_DualMom_20_60",
+      "family": "efficiency_mom",
+      "params": {
+        "name": "Efficiency_DualMom_20_60",
+        "family": "efficiency_mom",
+        "fast_window": 20,
+        "slow_window": 60,
+        "vol_window": 20,
+        "target_vol_annual": 0.18,
+        "er_threshold": 0.25,
+        "z_entry": 1.6,
+        "z_exit": 0.25,
+        "z_stop": 3.2,
+        "commission_rate": 0.0004,
+        "slippage_rate": 0.0005
+      },
+      "in_sample": {
+        "total_return": 0.0842,
+        "annualized_return": 0.0169,
+        "sharpe": 0.23,
+        "sortino": 0.15,
+        "calmar": 0.115,
+        "max_drawdown": 0.147,
+        "num_trades": 218,
+        "win_rate": 0.4873,
+        "profit_factor": 1.078,
+        "killed_by_risk": false
+      },
+      "out_of_sample": {
+        "total_return": 0.0394,
+        "annualized_return": 0.0115,
+        "sharpe": 0.159,
+        "sortino": 0.105,
+        "calmar": 0.076,
+        "max_drawdown": 0.1516,
+        "num_trades": 175,
+        "win_rate": 0.5026,
+        "profit_factor": 1.047,
+        "killed_by_risk": false
+      },
+      "tier": "TIER_C_VETO",
+      "tier_label": "Tier C 淘汰",
+      "allocation_ratio": 0.0,
+      "tier_reason": "未达观察门槛(夏普 0.16, 回撤 15.16%)",
+      "score": -0.1252,
+      "oos_final_equity": 103935.44,
+      "recent_orders": [
+        {
+          "date": "2026-12-01",
+          "side": "SELL",
+          "units": -29.0864,
+          "exec_price": 593.703,
+          "fee": 6.9075,
+          "target_weight": -0.1632,
+          "equity_after": 105832.18,
+          "risk_note": "RISK_REDUCED_50PCT"
+        },
+        {
+          "date": "2026-12-03",
+          "side": "BUY",
+          "units": 29.0864,
+          "exec_price": 630.315,
+          "fee": 7.3334,
+          "target_weight": 0.0,
+          "equity_after": 104768.57,
+          "risk_note": "RISK_REDUCED_50PCT"
+        },
+        {
+          "date": "2026-12-14",
+          "side": "SELL",
+          "units": -44.936,
+          "exec_price": 547.726,
+          "fee": 9.845,
+          "target_weight": -0.235,
+          "equity_after": 104746.42,
+          "risk_note": "RISK_REDUCED_50PCT"
+        },
+        {
+          "date": "2026-12-16",
+          "side": "BUY",
+          "units": 44.936,
+          "exec_price": 540.27,
+          "fee": 9.711,
+          "target_weight": 0.0,
+          "equity_after": 105084.06,
+          "risk_note": "RISK_REDUCED_50PCT"
+        },
+        {
+          "date": "2026-12-31",
+          "side": "SELL",
+          "units": -42.8714,
+          "exec_price": 546.7265,
+          "fee": 9.3756,
+          "target_weight": -0.2232,
+          "equity_after": 105062.96,
+          "risk_note": "RISK_REDUCED_50PCT"
+        }
+      ]
+    },
+    {
+      "strategy": "MeanRev_ZScore_15",
+      "family": "mean_reversion",
+      "params": {
+        "name": "MeanRev_ZScore_15",
+        "family": "mean_reversion",
+        "fast_window": 15,
+        "slow_window": 40,
+        "vol_window": 20,
+        "target_vol_annual": 0.16,
+        "er_threshold": 0.25,
+        "z_entry": 1.6,
+        "z_exit": 0.25,
+        "z_stop": 3.2,
+        "commission_rate": 0.0004,
+        "slippage_rate": 0.0005
+      },
+      "in_sample": {
+        "total_return": -0.1902,
+        "annualized_return": -0.0421,
+        "sharpe": -0.991,
+        "sortino": -0.475,
+        "calmar": -0.21,
+        "max_drawdown": 0.2004,
+        "num_trades": 130,
+        "win_rate": 0.4685,
+        "profit_factor": 0.702,
+        "killed_by_risk": true
+      },
+      "out_of_sample": {
+        "total_return": -0.1873,
+        "annualized_return": -0.0595,
+        "sharpe": -1.317,
+        "sortino": -0.677,
+        "calmar": -0.302,
+        "max_drawdown": 0.1971,
+        "num_trades": 119,
+        "win_rate": 0.4536,
+        "profit_factor": 0.644,
+        "killed_by_risk": false
+      },
+      "tier": "TIER_C_VETO",
+      "tier_label": "淘汰(负收益)",
+      "allocation_ratio": 0.0,
+      "tier_reason": "样本外收益 -18.73% <= 0",
+      "score": -1.7867,
+      "oos_final_equity": 81273.31,
+      "recent_orders": [
+        {
+          "date": "2026-11-11",
+          "side": "SELL",
+          "units": -12.0826,
+          "exec_price": 575.0123,
+          "fee": 2.7791,
+          "target_weight": 0.0,
+          "equity_after": 80288.02,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-12-03",
+          "side": "SELL",
+          "units": -9.1751,
+          "exec_price": 629.685,
+          "fee": 2.311,
+          "target_weight": -0.072,
+          "equity_after": 80282.82,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-12-09",
+          "side": "BUY",
+          "units": 9.1751,
+          "exec_price": 580.4901,
+          "fee": 2.1304,
+          "target_weight": 0.0,
+          "equity_after": 80734.94,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-12-14",
+          "side": "BUY",
+          "units": 15.3901,
+          "exec_price": 548.274,
+          "fee": 3.3752,
+          "target_weight": 0.1045,
+          "equity_after": 80727.35,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-12-18",
+          "side": "SELL",
+          "units": -15.3901,
+          "exec_price": 583.708,
+          "fee": 3.5933,
+          "target_weight": 0.0,
+          "equity_after": 81273.31,
+          "risk_note": "RISK_REDUCED_75PCT"
+        }
+      ]
+    },
+    {
+      "strategy": "MeanRev_ZScore_20",
+      "family": "mean_reversion",
+      "params": {
+        "name": "MeanRev_ZScore_20",
+        "family": "mean_reversion",
+        "fast_window": 20,
+        "slow_window": 60,
+        "vol_window": 20,
+        "target_vol_annual": 0.16,
+        "er_threshold": 0.25,
+        "z_entry": 1.5,
+        "z_exit": 0.25,
+        "z_stop": 3.2,
+        "commission_rate": 0.0004,
+        "slippage_rate": 0.0005
+      },
+      "in_sample": {
+        "total_return": -0.1378,
+        "annualized_return": -0.0303,
+        "sharpe": -0.502,
+        "sortino": -0.331,
+        "calmar": -0.161,
+        "max_drawdown": 0.1882,
+        "num_trades": 172,
+        "win_rate": 0.4833,
+        "profit_factor": 0.862,
+        "killed_by_risk": false
+      },
+      "out_of_sample": {
+        "total_return": -0.1992,
+        "annualized_return": -0.0636,
+        "sharpe": -1.678,
+        "sortino": -0.921,
+        "calmar": -0.311,
+        "max_drawdown": 0.2046,
+        "num_trades": 99,
+        "win_rate": 0.4721,
+        "profit_factor": 0.618,
+        "killed_by_risk": true
+      },
+      "tier": "TIER_C_VETO",
+      "tier_label": "淘汰(熔断)",
+      "allocation_ratio": 0.0,
+      "tier_reason": "触发 20% 硬回撤熔断",
+      "score": -2.165,
+      "oos_final_equity": 80077.49,
+      "recent_orders": [
+        {
+          "date": "2026-06-16",
+          "side": "SELL",
+          "units": -11.2512,
+          "exec_price": 531.834,
+          "fee": 2.3935,
+          "target_weight": 0.0,
+          "equity_after": 80979.04,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-07-15",
+          "side": "SELL",
+          "units": -13.3763,
+          "exec_price": 521.739,
+          "fee": 2.7916,
+          "target_weight": -0.0862,
+          "equity_after": 80972.75,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-07-27",
+          "side": "BUY",
+          "units": 13.3763,
+          "exec_price": 580.29,
+          "fee": 3.1049,
+          "target_weight": 0.0,
+          "equity_after": 80189.94,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-08-19",
+          "side": "SELL",
+          "units": -9.3236,
+          "exec_price": 583.708,
+          "fee": 2.1769,
+          "target_weight": -0.0679,
+          "equity_after": 80185.04,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-08-21",
+          "side": "BUY",
+          "units": 9.3236,
+          "exec_price": 595.2975,
+          "fee": 2.2201,
+          "target_weight": 0.0,
+          "equity_after": 80077.49,
+          "risk_note": "KILL_SWITCH_TRIGGERED (dd=20.07% >= 20.00%)"
+        }
+      ]
+    },
+    {
+      "strategy": "TSMOM_Macro_60",
+      "family": "tsmom",
+      "params": {
+        "name": "TSMOM_Macro_60",
+        "family": "tsmom",
+        "fast_window": 20,
+        "slow_window": 60,
+        "vol_window": 30,
+        "target_vol_annual": 0.18,
+        "er_threshold": 0.25,
+        "z_entry": 1.6,
+        "z_exit": 0.25,
+        "z_stop": 3.2,
+        "commission_rate": 0.0004,
+        "slippage_rate": 0.0005
+      },
+      "in_sample": {
+        "total_return": 0.1475,
+        "annualized_return": 0.029,
+        "sharpe": 0.319,
+        "sortino": 0.296,
+        "calmar": 0.16,
+        "max_drawdown": 0.1812,
+        "num_trades": 249,
+        "win_rate": 0.5005,
+        "profit_factor": 1.08,
+        "killed_by_risk": true
+      },
+      "out_of_sample": {
+        "total_return": 0.1525,
+        "annualized_return": 0.0429,
+        "sharpe": 0.348,
+        "sortino": 0.29,
+        "calmar": 0.275,
+        "max_drawdown": 0.1556,
+        "num_trades": 200,
+        "win_rate": 0.5082,
+        "profit_factor": 1.08,
+        "killed_by_risk": false
+      },
+      "tier": "TIER_B_HALF",
+      "tier_label": "Tier B 半仓观察",
+      "allocation_ratio": 0.5,
+      "tier_reason": "夏普 0.35>=0.30 且回撤 15.56%<=19.5%",
+      "score": 0.1055,
+      "oos_final_equity": 115246.27,
+      "recent_orders": [
+        {
+          "date": "2026-12-08",
+          "side": "BUY",
+          "units": 70.4827,
+          "exec_price": 595.2975,
+          "fee": 16.7833,
+          "target_weight": 0.0,
+          "equity_after": 114995.13,
+          "risk_note": "APPROVED"
+        },
+        {
+          "date": "2026-12-09",
+          "side": "SELL",
+          "units": -73.7144,
+          "exec_price": 579.9099,
+          "fee": 17.0991,
+          "target_weight": -0.3719,
+          "equity_after": 114956.64,
+          "risk_note": "APPROVED"
+        },
+        {
+          "date": "2026-12-22",
+          "side": "BUY",
+          "units": 73.7144,
+          "exec_price": 580.7903,
+          "fee": 17.125,
+          "target_weight": 0.0,
+          "equity_after": 114896.01,
+          "risk_note": "APPROVED"
+        },
+        {
+          "date": "2026-12-24",
+          "side": "SELL",
+          "units": -85.4169,
+          "exec_price": 577.9109,
+          "fee": 19.7453,
+          "target_weight": -0.4299,
+          "equity_after": 114851.57,
+          "risk_note": "APPROVED"
+        },
+        {
+          "date": "2026-12-30",
+          "side": "SELL",
+          "units": -13.9014,
+          "exec_price": 571.814,
+          "fee": 3.1796,
+          "target_weight": -0.4925,
+          "equity_after": 115365.46,
+          "risk_note": "APPROVED"
+        }
+      ]
+    },
+    {
+      "strategy": "TSMOM_Macro_90",
+      "family": "tsmom",
+      "params": {
+        "name": "TSMOM_Macro_90",
+        "family": "tsmom",
+        "fast_window": 20,
+        "slow_window": 90,
+        "vol_window": 30,
+        "target_vol_annual": 0.22,
+        "er_threshold": 0.25,
+        "z_entry": 1.6,
+        "z_exit": 0.25,
+        "z_stop": 3.2,
+        "commission_rate": 0.0004,
+        "slippage_rate": 0.0005
+      },
+      "in_sample": {
+        "total_return": -0.0585,
+        "annualized_return": -0.0127,
+        "sharpe": -0.041,
+        "sortino": -0.034,
+        "calmar": -0.068,
+        "max_drawdown": 0.1874,
+        "num_trades": 238,
+        "win_rate": 0.503,
+        "profit_factor": 0.99,
+        "killed_by_risk": false
+      },
+      "out_of_sample": {
+        "total_return": 0.0205,
+        "annualized_return": 0.006,
+        "sharpe": 0.111,
+        "sortino": 0.084,
+        "calmar": 0.029,
+        "max_drawdown": 0.2067,
+        "num_trades": 143,
+        "win_rate": 0.4981,
+        "profit_factor": 1.031,
+        "killed_by_risk": false
+      },
+      "tier": "TIER_C_VETO",
+      "tier_label": "Tier C 淘汰",
+      "allocation_ratio": 0.0,
+      "tier_reason": "未达观察门槛(夏普 0.11, 回撤 20.67%)",
+      "score": -0.2951,
+      "oos_final_equity": 102048.74,
+      "recent_orders": [
+        {
+          "date": "2026-12-08",
+          "side": "BUY",
+          "units": 19.7239,
+          "exec_price": 595.2975,
+          "fee": 4.6966,
+          "target_weight": 0.1145,
+          "equity_after": 102467.32,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-12-09",
+          "side": "SELL",
+          "units": -19.7239,
+          "exec_price": 579.9099,
+          "fee": 4.5752,
+          "target_weight": 0.0,
+          "equity_after": 102165.11,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-12-22",
+          "side": "BUY",
+          "units": 21.0364,
+          "exec_price": 580.7903,
+          "fee": 4.8871,
+          "target_weight": 0.1195,
+          "equity_after": 102154.12,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-12-24",
+          "side": "SELL",
+          "units": -21.0364,
+          "exec_price": 577.9109,
+          "fee": 4.8629,
+          "target_weight": 0.0,
+          "equity_after": 102094.79,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-12-30",
+          "side": "SELL",
+          "units": -26.8547,
+          "exec_price": 571.814,
+          "fee": 6.1424,
+          "target_weight": -0.1505,
+          "equity_after": 102080.96,
+          "risk_note": "RISK_REDUCED_75PCT"
+        }
+      ]
+    },
+    {
+      "strategy": "TSMOM_Macro_120",
+      "family": "tsmom",
+      "params": {
+        "name": "TSMOM_Macro_120",
+        "family": "tsmom",
+        "fast_window": 30,
+        "slow_window": 120,
+        "vol_window": 40,
+        "target_vol_annual": 0.18,
+        "er_threshold": 0.25,
+        "z_entry": 1.6,
+        "z_exit": 0.25,
+        "z_stop": 3.2,
+        "commission_rate": 0.0004,
+        "slippage_rate": 0.0005
+      },
+      "in_sample": {
+        "total_return": -0.05,
+        "annualized_return": -0.0111,
+        "sharpe": -0.111,
+        "sortino": -0.091,
+        "calmar": -0.059,
+        "max_drawdown": 0.1898,
+        "num_trades": 209,
+        "win_rate": 0.5063,
+        "profit_factor": 0.972,
+        "killed_by_risk": false
+      },
+      "out_of_sample": {
+        "total_return": -0.0145,
+        "annualized_return": -0.0043,
+        "sharpe": -0.024,
+        "sortino": -0.013,
+        "calmar": -0.021,
+        "max_drawdown": 0.209,
+        "num_trades": 70,
+        "win_rate": 0.4796,
+        "profit_factor": 0.991,
+        "killed_by_risk": true
+      },
+      "tier": "TIER_C_VETO",
+      "tier_label": "淘汰(熔断)",
+      "allocation_ratio": 0.0,
+      "tier_reason": "触发 20% 硬回撤熔断",
+      "score": -0.4472,
+      "oos_final_equity": 98547.81,
+      "recent_orders": [
+        {
+          "date": "2025-06-16",
+          "side": "BUY",
+          "units": 26.3319,
+          "exec_price": 530.6652,
+          "fee": 5.5894,
+          "target_weight": 0.0,
+          "equity_after": 99924.8,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2025-06-19",
+          "side": "BUY",
+          "units": 21.725,
+          "exec_price": 554.7772,
+          "fee": 4.821,
+          "target_weight": 0.1206,
+          "equity_after": 99913.96,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2025-06-25",
+          "side": "SELL",
+          "units": -21.725,
+          "exec_price": 512.7435,
+          "fee": 4.4557,
+          "target_weight": 0.0,
+          "equity_after": 99002.34,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2025-07-25",
+          "side": "SELL",
+          "units": -21.0092,
+          "exec_price": 508.7455,
+          "fee": 4.2753,
+          "target_weight": -0.108,
+          "equity_after": 98992.72,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2025-07-31",
+          "side": "BUY",
+          "units": 21.0092,
+          "exec_price": 529.9649,
+          "fee": 4.4537,
+          "target_weight": 0.0,
+          "equity_after": 98547.81,
+          "risk_note": "KILL_SWITCH_TRIGGERED (dd=20.13% >= 20.00%)"
+        }
+      ]
+    },
+    {
+      "strategy": "Trend_Breakout_30_15",
+      "family": "trend_breakout",
+      "params": {
+        "name": "Trend_Breakout_30_15",
+        "family": "trend_breakout",
+        "fast_window": 15,
+        "slow_window": 30,
+        "vol_window": 20,
+        "target_vol_annual": 0.22,
+        "er_threshold": 0.25,
+        "z_entry": 1.6,
+        "z_exit": 0.25,
+        "z_stop": 3.2,
+        "commission_rate": 0.0004,
+        "slippage_rate": 0.0005
+      },
+      "in_sample": {
+        "total_return": 0.2524,
+        "annualized_return": 0.0466,
+        "sharpe": 0.395,
+        "sortino": 0.344,
+        "calmar": 0.261,
+        "max_drawdown": 0.1783,
+        "num_trades": 175,
+        "win_rate": 0.5216,
+        "profit_factor": 1.095,
+        "killed_by_risk": true
+      },
+      "out_of_sample": {
+        "total_return": 0.1419,
+        "annualized_return": 0.04,
+        "sharpe": 0.376,
+        "sortino": 0.284,
+        "calmar": 0.203,
+        "max_drawdown": 0.1972,
+        "num_trades": 74,
+        "win_rate": 0.499,
+        "profit_factor": 1.103,
+        "killed_by_risk": true
+      },
+      "tier": "TIER_C_VETO",
+      "tier_label": "淘汰(熔断)",
+      "allocation_ratio": 0.0,
+      "tier_reason": "触发 20% 硬回撤熔断",
+      "score": 0.0324,
+      "oos_final_equity": 114189.85,
+      "recent_orders": [
+        {
+          "date": "2025-12-17",
+          "side": "SELL",
+          "units": -14.4932,
+          "exec_price": 426.7865,
+          "fee": 2.4742,
+          "target_weight": -0.25,
+          "equity_after": 117420.71,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-01-14",
+          "side": "BUY",
+          "units": 15.3357,
+          "exec_price": 450.225,
+          "fee": 2.7618,
+          "target_weight": -0.2075,
+          "equity_after": 115833.23,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-01-15",
+          "side": "BUY",
+          "units": 53.415,
+          "exec_price": 459.0294,
+          "fee": 9.8076,
+          "target_weight": 0.0,
+          "equity_after": 115341.11,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-01-30",
+          "side": "BUY",
+          "units": 42.1171,
+          "exec_price": 477.2385,
+          "fee": 8.04,
+          "target_weight": 0.1742,
+          "equity_after": 115323.03,
+          "risk_note": "RISK_REDUCED_75PCT"
+        },
+        {
+          "date": "2026-02-03",
+          "side": "SELL",
+          "units": -42.1171,
+          "exec_price": 450.2748,
+          "fee": 7.5857,
+          "target_weight": 0.0,
+          "equity_after": 114189.85,
+          "risk_note": "KILL_SWITCH_TRIGGERED (dd=20.37% >= 20.00%)"
+        }
+      ]
+    }
+  ]
+}
