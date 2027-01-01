@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "active": {
     "SC0": {
       "strategy": "VolTarget_Trend_15_45",
@@ -7,7 +7,7 @@
       "allocation_ratio": 1.0,
       "score": 0.3754,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-31"
+      "last_checked": "2027-01-01"
     },
     "AU0": {
       "strategy": "VolTarget_Trend_20_60",
@@ -15,7 +15,7 @@
       "allocation_ratio": 1.0,
       "score": 0.7795,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-31"
+      "last_checked": "2027-01-01"
     },
     "CU0": {
       "strategy": "Efficiency_DualMom_20_60",
@@ -23,7 +23,7 @@
       "allocation_ratio": 0.5,
       "score": 0.1724,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-31"
+      "last_checked": "2027-01-01"
     },
     "V0": {
       "strategy": "VolTarget_Trend_10_30",
@@ -31,7 +31,7 @@
       "allocation_ratio": 0.5,
       "score": 0.293,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-31"
+      "last_checked": "2027-01-01"
     },
     "P0": {
       "strategy": "Donchian_Breakout_20_10",
@@ -39,23 +39,23 @@
       "allocation_ratio": 0.5,
       "score": 0.1825,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-31"
+      "last_checked": "2027-01-01"
     },
     "SPY": {
       "strategy": "VolTarget_Trend_10_30",
       "tier": "TIER_B_HALF",
       "allocation_ratio": 0.5,
-      "score": 0.4675,
+      "score": 0.4671,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-31"
+      "last_checked": "2027-01-01"
     },
     "QQQ": {
       "strategy": "VolTarget_Trend_10_30",
       "tier": "TIER_B_HALF",
       "allocation_ratio": 0.5,
-      "score": 0.1816,
+      "score": 0.182,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-31"
+      "last_checked": "2027-01-01"
     },
     "NVDA": {
       "strategy": "MeanRev_ZScore_20",
@@ -63,23 +63,23 @@
       "allocation_ratio": 1.0,
       "score": 0.9544,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-31"
+      "last_checked": "2027-01-01"
     },
     "GC=F": {
       "strategy": "TSMOM_Macro_120",
       "tier": "TIER_A_FULL",
       "allocation_ratio": 1.0,
-      "score": 3.1538,
+      "score": 3.0618,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-31"
+      "last_checked": "2027-01-01"
     },
     "CL=F": {
       "strategy": "VolTarget_Trend_15_45",
       "tier": "TIER_A_FULL",
       "allocation_ratio": 1.0,
-      "score": 1.4978,
+      "score": 1.3629,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-31"
+      "last_checked": "2027-01-01"
     },
     "TLT": {
       "strategy": "MeanRev_ZScore_20",
@@ -87,15 +87,15 @@
       "allocation_ratio": 1.0,
       "score": 0.7087,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-31"
+      "last_checked": "2027-01-01"
     },
     "UUP": {
       "strategy": "VolTarget_Trend_10_30",
       "tier": "TIER_B_HALF",
       "allocation_ratio": 0.5,
-      "score": 0.4518,
+      "score": 0.4786,
       "deployed_at": "2026-12-29",
-      "last_checked": "2026-12-31"
+      "last_checked": "2027-01-01"
     }
   },
   "changelog": [
